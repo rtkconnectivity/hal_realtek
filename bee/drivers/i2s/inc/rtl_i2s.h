@@ -474,7 +474,7 @@ typedef struct
 /**
  * @brief Deinitialize the I2S peripheral registers to their default reset values.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * <b>Example usage</b>
  * @code{.c}
@@ -490,7 +490,7 @@ void I2S_DeInit(I2S_TypeDef *I2Sx);
 /**
  * @brief Initialize the I2S peripheral according to the specified parameters in the I2S_InitStruct.
  *
- * @param[in] I2Sx            Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx            Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] I2S_InitStruct  Pointer to a I2S_InitTypeDef structure which will be initialized.
  *
  * <b>Example usage</b>
@@ -526,7 +526,6 @@ void I2S_Init(I2S_TypeDef *I2Sx, I2S_InitTypeDef *I2S_InitStruct);
  *         | I2S_InitStruct member        | Default value                        |
  *         |:----------------------------:|:------------------------------------:|
  *         | I2S_ClockSource              | @ref I2S_CLOCK_SRC_40M               |
- *         | I2S_Scheme                   | @ref I2S_SCHEME_SEPARATE             |
  *         | I2S_TxBClockMi               | 0x271                                |
  *         | I2S_TxBClockNi               | 0x10                                 |
  *         | I2S_TxBClockDiv              | 0x3F                                 |
@@ -544,10 +543,6 @@ void I2S_Init(I2S_TypeDef *I2Sx, I2S_InitTypeDef *I2S_InitStruct);
  *         | I2S_RxBitSequence            | @ref I2S_MSB_FIRST                   |
  *         | I2S_TxDataWidth              | @ref I2S_WIDTH_16BITS                |
  *         | I2S_RxDataWidth              | @ref I2S_WIDTH_16BITS                |
- *         | I2S_TxChannelWidth           | @ref I2S_WIDTH_32BITS                |
- *         | I2S_RxChannelWidth           | @ref I2S_WIDTH_32BITS                |
- *         | I2S_TxFIFOSel                | @ref I2S_FIFO_USE_0_REG_0            |
- *         | I2S_RxFIFOSel                | @ref I2S_FIFO_USE_0_REG_0            |
  *         | I2S_TxWaterlevel             | 16                                   |
  *         | I2S_RxWaterlevel             | 16                                   |
  *         | I2S_BClockFixEn              | DISABLE                              |
@@ -579,7 +574,7 @@ void I2S_StructInit(I2S_InitTypeDef *I2S_InitStruct);
 /**
  * @brief Enable or disable the selected I2S mode.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] I2S_Mode  Selected I2S operation mode.
  *                      This parameter can be the following values:
  *                      - I2S_MODE_TX: Transmission mode.
@@ -615,7 +610,7 @@ void I2S_Cmd(I2S_TypeDef *I2Sx, I2SMode_TypeDef I2S_Mode, FunctionalState NewSta
 /**
  * @brief Enable or disable the specified I2S interrupt source.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] I2S_INT   Specify the specified interrupt of I2S.
  *                      This parameter can be the following values, refer to @ref I2S_Interrupt_Definition.
  *                      - I2S_INT_TX_IDLE: Transmit idle interrupt source.
@@ -625,7 +620,7 @@ void I2S_Cmd(I2S_TypeDef *I2Sx, I2SMode_TypeDef I2S_Mode, FunctionalState NewSta
  *                      - I2S_INT_TF_FULL: Transmit FIFO full interrupt source.
  *                      - I2S_INT_RX_READY: Ready to receive interrupt source.
  *                      - I2S_INT_TX_READY: Ready to transmit interrupt source.
- * @param[in] newState  New state of the specified I2S interrupt.
+ * @param[in] NewState  New state of the specified I2S interrupt.
  *                      - ENABLE: Enable the specified interrupt of I2S.
  *                      - DISABLE: Disable the specified interrupt of I2S.
  *
@@ -638,12 +633,12 @@ void I2S_Cmd(I2S_TypeDef *I2Sx, I2SMode_TypeDef I2S_Mode, FunctionalState NewSta
  * }
  * @endcode
  */
-void I2S_INTConfig(I2S_TypeDef *I2Sx, uint32_t I2S_INT, FunctionalState newState);
+void I2S_INTConfig(I2S_TypeDef *I2Sx, uint32_t I2S_INT, FunctionalState NewState);
 
 /**
  * @brief Get the specified I2S interrupt status.
  *
- * @param[in] I2Sx     Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx     Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] I2S_INT  Specify the specified interrupt of I2S.
  *                     This parameter can be one of the following values, refer to @ref I2S_Interrupt_Definition.
  *                     - I2S_INT_TX_IDLE: Transmit idle interrupt.
@@ -672,7 +667,7 @@ ITStatus I2S_GetINTStatus(I2S_TypeDef *I2Sx, uint32_t I2S_INT);
 /**
  * @brief Clear the I2S interrupt pending bit.
  *
- * @param[in] I2Sx           Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx           Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] I2S_CLEAR_INT  Specify the interrupt pending bit to clear.
  *                           This parameter can be any combination of the following values:
  *                           - I2S_CLEAR_INT_RX_READY: Clear ready to receive interrupt.
@@ -692,7 +687,7 @@ void I2S_ClearINTPendingBit(I2S_TypeDef *I2Sx, uint32_t I2S_CLEAR_INT);
 /**
  * @brief Transmit a data through the I2Sx peripheral.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] Data  Data to be transmitted.
  *
  * <b>Example usage</b>
@@ -709,7 +704,7 @@ void I2S_SendData(I2S_TypeDef *I2Sx, uint32_t Data);
 /**
  * @brief Receive data by the I2Sx peripheral.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return Return the most recent received data.
  *
@@ -727,7 +722,7 @@ uint32_t I2S_ReceiveFIFOData(I2S_TypeDef *I2Sx);
 /**
  * @brief Get transmit FIFO free length by the I2Sx peripheral.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return The free length of transmit FIFO.
  *
@@ -745,7 +740,7 @@ uint8_t I2S_GetTxFIFOFreeLen(I2S_TypeDef *I2Sx);
 /**
  * @brief Get receive FIFO data length by the I2Sx peripheral.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return The data length of the receive FIFO.
  *
@@ -763,7 +758,7 @@ uint8_t I2S_GetRxFIFOLen(I2S_TypeDef *I2Sx);
 /**
  * @brief Get the send error counter value by the I2Sx peripheral.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return The send error counter value.
  *
@@ -781,7 +776,7 @@ uint8_t I2S_GetTxErrCnt(I2S_TypeDef *I2Sx);
 /**
  * @brief Get the reception error counter value by the I2Sx peripheral.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return The reception error counter value.
  *
@@ -799,7 +794,7 @@ uint8_t I2S_GetRxErrCnt(I2S_TypeDef *I2Sx);
 /**
  * @brief Swap audio data bytes sequence that is sent by the I2Sx peripheral.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] NewState  New state of the bytes sequence.
  *                      - ENABLE: Enable swapping of the sent audio data byte sequence.
  *                      - DISABLE: Disable swapping of the sent audio data byte sequence.
@@ -818,7 +813,7 @@ void I2S_SwapBytesForSend(I2S_TypeDef *I2Sx, FunctionalState NewState);
 /**
  * @brief Swap audio data bytes sequence that is read by the I2Sx peripheral.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] NewState  New state of the bytes sequence.
  *                      - ENABLE: Enable the swapping of the audio data byte sequence that is read.
  *                      - DISABLE: Disable the swapping of the audio data byte sequence that is read.
@@ -837,7 +832,7 @@ void I2S_SwapBytesForRead(I2S_TypeDef *I2Sx, FunctionalState NewState);
 /**
  * @brief Swap audio channel data that is sent by the I2Sx peripheral.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] NewState  New state of the left and right channel data sequence.
  *                      - ENABLE: Enable swapping of the sent audio channel data sequence.
  *                      - DISABLE: Disable swapping of the sent audio channel data sequence.
@@ -856,7 +851,7 @@ void I2S_SwapLRChDataForSend(I2S_TypeDef *I2Sx, FunctionalState NewState);
 /**
  * @brief Swap audio channel data that is read by the I2Sx peripheral.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] NewState  New state of the left and right channel data sequence.
  *                      - ENABLE: Enable the swapping of the audio channel data sequence that is read.
  *                      - DISABLE: Disable the swapping of the audio channel data sequence that is read.
@@ -875,7 +870,7 @@ void I2S_SwapLRChDataForRead(I2S_TypeDef *I2Sx, FunctionalState NewState);
 /**
  * @brief Enable MCLK output of the selected I2S peripheral.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * <b>Example usage</b>
  * @code{.c}
@@ -891,7 +886,7 @@ void I2S_MCLKOutputSelectCmd(I2S_TypeDef *I2Sx);
 /**
  * @brief Select internal codec or external codec for I2S communication.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] NewState  New state of the I2S communication selection.
  *                      - ENABLE: I2S communication selects the external codec.
  *                      - DISABLE: I2S communication selects the internal codec.
@@ -910,7 +905,7 @@ void I2S_WithExtCodecCmd(I2S_TypeDef *I2Sx, FunctionalState NewState);
 /**
  * @brief Configure the BCLK frequency.
  *
- * @param[in] I2Sx          Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx          Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] dir           Selected I2S operation mode.
  *                          This parameter can be the following values:
  *                          - I2S_MODE_TX: Transmission mode.
@@ -933,7 +928,7 @@ void I2S_UpdateBClk(I2S_TypeDef *I2Sx, uint32_t dir, uint16_t I2S_BClockMi,
 /**
  * @brief Get Tx BCLK clock status.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return Execution status.
  * @retval SET  BCLK is updating.
@@ -953,7 +948,7 @@ FlagStatus I2S_GetTxBClkStatus(I2S_TypeDef *I2Sx);
 /**
  * @brief Get Rx BCLK clock status.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return Execution status.
  * @retval SET  BCLK is updating.
@@ -974,7 +969,7 @@ FlagStatus I2S_GetRxBClkStatus(I2S_TypeDef *I2Sx);
 /**
  * @brief Get BCLK clock status.
  *
- * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx  Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  *
  * @return Execution status.
  * @retval SET  BCLK is updating.
@@ -995,7 +990,7 @@ FlagStatus I2S_GetBClkStatus(I2S_TypeDef *I2Sx);
 /**
  * @brief Enable or disable the I2S clock auto mode.
  *
- * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_Declaration.
+ * @param[in] I2Sx      Selected I2S peripheral. Refer to @ref I2S_DECLARATION.
  * @param[in] NewState  New state of the I2S clock auto mode.
  *                      - ENABLE: Enable the I2S clock auto mode.
  *                      - DISABLE: Disable the I2S clock auto mode.

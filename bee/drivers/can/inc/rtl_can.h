@@ -27,11 +27,6 @@ extern "C" {
  */
 
 /**
- * @defgroup CAN_Exported_Constants CAN Exported Constants
- * @{
- */
-
-/**
  * @defgroup CAN_PRIVATE_MACROS CAN Private Macros
  * @{
  */
@@ -76,12 +71,7 @@ extern "C" {
 #define CAN_RX_INT                                  BIT1    /**< Triggered when data is received. */
 #define CAN_TX_INT                                  BIT0    /**< Triggered when sending is completed. */
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_CAN_INT_CONFIG(FLAG)     (((FLAG) == CAN_RAM_MOVE_DONE_INT)  || \
-                                     ((FLAG) == CAN_BUS_OFF_INT)        || \
-                                     ((FLAG) == CAN_WAKE_UP_INT)        || \
-                                     ((FLAG) == CAN_ERROR_INT)          || \
-                                     ((FLAG) == CAN_RX_INT)             || \
-                                     ((FLAG) == CAN_TX_INT))
+#define IS_CAN_INT_CONFIG(FLAG)     ((((FLAG) & ~(uint32_t)0x3F) == 0x00) && ((FLAG) != 0x00))
 /** @} */ /* End of group CAN_INTERRUPT_DEFINITION */
 
 /**
@@ -95,12 +85,7 @@ extern "C" {
 #define CAN_RX_INT_FLAG                             BIT1    /**< Triggered when data is received. */
 #define CAN_TX_INT_FLAG                             BIT0    /**< Triggered when sending is completed. */
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_CAN_INT_FLAG(FLAG)         (((FLAG) == CAN_RAM_MOVE_DONE_INT_FLAG) || \
-                                       ((FLAG) == CAN_BUS_OFF_INT_FLAG)       || \
-                                       ((FLAG) == CAN_WAKE_UP_INT_FLAG)       || \
-                                       ((FLAG) == CAN_ERROR_INT_FLAG)         || \
-                                       ((FLAG) == CAN_RX_INT_FLAG)            || \
-                                       ((FLAG) == CAN_TX_INT_FLAG))
+#define IS_CAN_INT_FLAG(FLAG)         ((((FLAG) & ~(uint32_t)0x3F) == 0x00) && ((FLAG) != 0x00))
 /** @} */ /* End of group CAN_INTERRUPT_FLAG */
 
 /**
@@ -116,13 +101,7 @@ extern "C" {
 #define CAN_ERROR_BIT1                              BIT1    /**< BIT1 error occurred. */
 #define CAN_ERROR_BIT0                              BIT0    /**< BIT0 error occurred. */
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_CAN_ERROR_STATUS(STATUS)   (((STATUS) == CAN_ERROR_RX)   || \
-                                       ((STATUS) == CAN_ERROR_TX)   || \
-                                       ((STATUS) == CAN_ERROR_ACK)  || \
-                                       ((STATUS) == CAN_ERROR_CRC)  || \
-                                       ((STATUS) == CAN_ERROR_FORM) || \
-                                       ((STATUS) == CAN_ERROR_BIT1) || \
-                                       ((STATUS) == CAN_ERROR_BIT0))
+#define IS_CAN_ERROR_STATUS(STATUS)   ((((STATUS) & ~(uint32_t)0x33F) == 0x00) && ((STATUS) != 0x00))
 /** @} */ /* End of group CAN_ERROR_MASK */
 
 /**
@@ -224,13 +203,6 @@ typedef enum
 } CANError_TypeDef;
 /** @} */ /* End of group CAN_ERROR_TYPE */
 
-/** @} */ /* End of group CAN_Exported_Constants */
-
-/**
- * @defgroup CAN_Exported_Types CAN Exported Types
- * @{
- */
-
 /**
  * @brief CAN init structure definition.
  *
@@ -331,13 +303,6 @@ typedef struct
     CAN_0x348_TYPE_TypeDef can_ram_cs;          /**< Control and status field of CAN RAM. */
     uint8_t rx_dma_data[CAN_STAND_DATA_MAX_LEN];/**< RX DMA data buffer. */
 } CANRxDMAData_TypeDef;
-
-/** @} */ /* End of group CAN_Exported_Types */
-
-/**
- * @defgroup CAN_Exported_Functions CAN Exported Functions
- * @{
- */
 
 /**
  * @brief Deinitialize the CAN peripheral registers to their default values.
@@ -1626,7 +1591,6 @@ void CAN_ClockAutoModeCmd(CAN_TypeDef *CANx, FunctionalState NewState);
 
 #endif
 
-/** @} */ /* End of group CAN_Exported_Functions */
 /** @} */ /* End of group CAN_DRIVER */
 #ifdef __cplusplus
 }

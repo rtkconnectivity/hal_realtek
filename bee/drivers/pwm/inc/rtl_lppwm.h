@@ -19,27 +19,19 @@ extern "C" {
 #endif
 
 /**
- * @defgroup LPPWM_DRIVER DRIVER
+ * @defgroup LPPWM_DRIVER Driver
  * @ingroup LPPWM
  * @brief Low Power Pulse Width Modulation (LPPWM) driver.
  * @{
  */
 
 /**
- * @defgroup LPPWM_Exported_Constants LPPWM Exported Constants
- * @{
- */
-
-/**
  * @defgroup LPPWM_OUTPUT_POLARITY LPPWM Output Polarity
  * @{
- * @ingroup LPPWM_Exported_Constants
  */
 
 /**
  * @brief LPPWM output polarity.
- *
- * @ingroup LPPWM_Exported_Constants
  */
 typedef enum
 {
@@ -57,17 +49,8 @@ typedef enum
 /** @brief Check if the period count is valid. @hideinitializer */
 #define IS_LPPWM_PERIOD(PERIOD)       ((PERIOD) <= LPPWM_PERIOD_MAX)
 
-/** @} */ /* End of group LPPWM_Exported_Constants */
-
-/**
- * @defgroup LPPWM_Exported_Types LPPWM Exported Types
- * @{
- */
-
 /**
  * @brief LPPWM init structure definition.
- *
- * @ingroup LPPWM_Exported_Types
  */
 typedef struct
 {
@@ -89,12 +72,6 @@ typedef struct
 
 } LPPWM_InitTypeDef;
 
-/** @} */ /* End of group LPPWM_Exported_Types */
-
-/**
- * @defgroup LPPWM_Exported_Functions LPPWM Exported Functions
- * @{
- */
 /**
  * @brief Deinitializes the LPPWM peripheral registers to their default values.
  *
@@ -231,8 +208,6 @@ void LPPWM_ChangeFreqAndDuty(LPPWM_TypeDef *LPPWMx, uint32_t period_high, uint32
  * @endcode
  */
 uint32_t LPPWM_GetCurrentValue(LPPWM_TypeDef *LPPWMx);
-
-/** @} */ /* End of group LPPWM_Exported_Functions */
 
 /** @} */ /* End of group LPPWM_DRIVER */
 

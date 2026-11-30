@@ -347,29 +347,10 @@ typedef enum
 
 #if (SPI_SUPPORT_WRAP_MODE == 1)
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_SPI_CONFIG_IT(IT) (((IT) == SPI_INT_TXE) || \
-                              ((IT) == SPI_INT_TXO) || \
-                              ((IT) == SPI_INT_RXU) || \
-                              ((IT) == SPI_INT_RXO) || \
-                              ((IT) == SPI_INT_RXF) || \
-                              ((IT) == SPI_INT_MST) || \
-                              ((IT) == SPI_INT_FAE) || \
-                              ((IT) == SPI_INT_TUF) || \
-                              ((IT) == SPI_INT_RIG) || \
-                              ((IT) == SPI_INT_WRAP_TXE) || \
-                              ((IT) == SPI_INT_WRAP_TXO) || \
-                              ((IT) == SPI_INT_WRAP_TXD))
+#define IS_SPI_CONFIG_IT(IT) ((((IT) & ~(uint32_t)0x7FF) == 0x00) && ((IT) != 0x00))
 #else
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_SPI_CONFIG_IT(IT) (((IT) == SPI_INT_TXE) || \
-                              ((IT) == SPI_INT_TXO) || \
-                              ((IT) == SPI_INT_RXU) || \
-                              ((IT) == SPI_INT_RXO) || \
-                              ((IT) == SPI_INT_RXF) || \
-                              ((IT) == SPI_INT_MST) || \
-                              ((IT) == SPI_INT_FAE) || \
-                              ((IT) == SPI_INT_TUF) || \
-                              ((IT) == SPI_INT_RIG) )
+#define IS_SPI_CONFIG_IT(IT) ((((IT) & ~(uint32_t)0xFF) == 0x00) && ((IT) != 0x00))
 #endif
 
 /** @} */ /* End of group SPI_INTERRUPT */
@@ -1215,6 +1196,27 @@ void SPI_PullMOSIEn(SPI_TypeDef *SPIx, FunctionalState NewState);
 void SPI_WrapModeSetTxNdf(SPI_TypeDef *SPIx, uint16_t tx_ndf);
 
 /**
+ * @brief Enable or disable SPI wrap mode at runtime.
+ *
+ * @note Unlike SPI_WrapModeEn in SPI_InitTypeDef (latched at SPI_Init time),
+ *       this toggles SPI_WRAP_CTRL.wrap_ctrl_mode on an already-initialised
+ *       SPI so the HAL can switch a non-wrap port into wrapper mode for RAP.
+ *
+ * @param[in] SPIx  Select the SPI peripheral, refer to @ref SPI_DECLARATION.
+ * @param[in] NewState  New state of wrap mode.
+ *            This parameter can be: ENABLE or DISABLE.
+ *
+ * <b>Example usage</b>
+ * @code{.c}
+ * void spi_demo(void)
+ * {
+ *     SPI_WrapModeCmd(SPI0, ENABLE);
+ * }
+ * @endcode
+ */
+void SPI_WrapModeCmd(SPI_TypeDef *SPIx, FunctionalState NewState);
+
+/**
  * @brief Clear the wrap mode TX FIFO.
  *
  * @param[in] SPIx  Select the SPI peripheral, refer to @ref SPI_DECLARATION.
@@ -1441,6 +1443,46 @@ void SPI_SetRepeatSize(SPI_TypeDef *SPIx, SPIRepeatSize_TypeDef size);
  *
  */
 void SPI_SendRepeatData(SPI_TypeDef *SPIx, uint32_t data_l, uint32_t data_h);
+
+#endif
+
+#if (SPI_SUPPORT_AUX_WAIT_NUM == 1)
+
+/**
+ * @brief Set the wait delay before transmitting the next AUXADC command.
+ *
+ * @param[in] SPIx  Select the SPI peripheral, refer to @ref SPI_DECLARATION.
+ * @param[in] num  Wait delay number (0 - 0xFFFF). 1T delay is equal to one SPI IO clock cycle.
+ *
+ * <b>Example usage</b>
+ * @code{.c}
+ * void spi_demo(void)
+ * {
+ *     SPI_SetAuxWaitNum(SPI0, 100);
+ * }
+ * @endcode
+ */
+void SPI_SetAuxWaitNum(SPI_TypeDef *SPIx, uint16_t num);
+
+#endif
+
+#if (SPI_SUPPORT_CS_ACT_NUM == 1)
+
+/**
+ * @brief Set the number of CS active cycles for the AUXADC transfer.
+ *
+ * @param[in] SPIx  Select the SPI peripheral, refer to @ref SPI_DECLARATION.
+ * @param[in] num  Number of CS active cycles (0 - 0xFF). 1T delay is equal to one SPI IO clock cycle.
+ *
+ * <b>Example usage</b>
+ * @code{.c}
+ * void spi_demo(void)
+ * {
+ *     SPI_SetCSActNum(SPI0, 10);
+ * }
+ * @endcode
+ */
+void SPI_SetCSActNum(SPI_TypeDef *SPIx, uint8_t num);
 
 #endif
 

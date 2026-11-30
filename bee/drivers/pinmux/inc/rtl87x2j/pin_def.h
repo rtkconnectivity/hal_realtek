@@ -16,6 +16,7 @@ extern "C" {
 
 /** \defgroup PIN_DEFINE       PIN DEFINE
   * \brief
+  * \ingroup  PINMUX
   * \{
   */
 
@@ -27,7 +28,7 @@ extern "C" {
   * \{
   */
 
-/******************* Reference: Bee5_pin_mux_20250117A-bitfile0305.xlsx *******************/
+/******************* Reference: RTL87x2J_pin_mux_20250117A-bitfile0305.xlsx *******************/
 #define P0_0                         0         /*!< GPIO_0 */
 #define P0_1                         1         /*!< GPIO_1 */
 #define P0_2                         2         /*!< GPIO_2 */

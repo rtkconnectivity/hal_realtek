@@ -21,7 +21,7 @@ extern "C" {
 /**
  * \defgroup LPPWM_Defines LPPWM Defines
  * \{
- * \ingroup  LPPWM_Exported_Constants
+ * \ingroup  LPPWM_DRIVER
  */
 
 #define LPPWM_SUPPORT_GPIO_SELECT                       (0)
@@ -52,7 +52,7 @@ typedef struct
 /**
  * @defgroup LPPWM_DECLARATION LPPWM Declaration
  * @{
- * @ingroup  LPPWM_Exported_Constants
+ * @ingroup  LPPWM_DRIVER
  */
 
 #define LPPWM_REG_BASE           (SYSON_BASE + AON_REG_LPPWM_CH0_CTL)

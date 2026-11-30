@@ -164,7 +164,7 @@ typedef enum
 #define KEYSCAN_INT_FIFO_NOT_EMPTY               BIT1   /**< KEYSCAN FIFO not empty interrupt. */
 #define KEYSCAN_INT_ALL_RELEASE                  BIT0   /**< KEYSCAN all key release interrupt. */
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_KEYSCAN_CONFIG_INT(INT) ((((INT) & (uint32_t)0xFFF8) == 0x00) && ((INT) != 0x00))
+#define IS_KEYSCAN_CONFIG_INT(INT) ((((INT) & ~(uint32_t)0x1F) == 0x00) && ((INT) != 0x00))
 /** @} */ /* End of group KEYSCAN_INTERRUPT */
 
 /**
@@ -183,7 +183,7 @@ typedef enum
 #define KEYSCAN_FLAG_FULL                            BIT1    /**< FIFO full status. */
 #define KEYSCAN_FLAG_EMPTY                           BIT0    /**< FIFO empty status. */
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_KEYSCAN_FLAG(FLAG)       ((((FLAG) & (uint32_t)0x01FF) == 0x00) && ((FLAG) != (uint32_t)0x00))
+#define IS_KEYSCAN_FLAG(FLAG)       ((((FLAG) & ~(uint32_t)0x001F800F) == 0x00) && ((FLAG) != (uint32_t)0x00))
 /** @brief Check if the input parameter is valid. @hideinitializer */
 #define IS_KEYSCAN_CLEAR_FLAG(FLAG) ((((FLAG) & (uint32_t)0x00C0) == 0x00) && ((FLAG) != (uint32_t)0x00))
 /** @} */ /* End of group KEYSCAN_FLAG */
@@ -195,10 +195,12 @@ typedef enum
 typedef struct
 {
     uint16_t KEYSCAN_RowSize;                       /**< Specifies KEYSCAN row size.
-                                                         This parameter can be a value <=12. */
+                                                         This parameter can be a value <= KEYSCAN_MAX_ROW_NUM
+                                                         (IC-specific). */
 
     uint16_t KEYSCAN_ColSize;                       /**< Specifies KEYSCAN column size.
-                                                         This parameter can be a value <=20. */
+                                                         This parameter can be a value <= KEYSCAN_MAX_COL_NUM
+                                                         (IC-specific). */
 
     uint16_t KEYSCAN_ClockDiv;                      /**< Specifies KEYSCAN clock divider.
                                                          Scan clock = system clock/(SCAN_DIV+1). */

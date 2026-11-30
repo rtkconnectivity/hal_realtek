@@ -28,7 +28,7 @@ extern "C" {
 
 
 /**
- * @defgroup WAKEUP_DRIVER Driver
+ * @defgroup WAKEUP_DRIVER Wakeup Driver
  * @brief    WAKEUP driver.
  * @ingroup  PINMUX
  * @{
@@ -434,6 +434,26 @@ void System_WakeUpCmd(uint8_t Pin_Num, FunctionalState NewState);
  * @endcode
  */
 void System_SetWakeUpPinPolarity(uint8_t Pin_Num, SystemWakeUpPolarity_TypeDef WakeUpPolarity);
+
+/**
+ * @brief Get the polarity of the wake-up system function of the specified pin.
+ *
+ * @note Only RTL87x2J and RTL87x3J implement this function.
+ *
+ * @param[in] Pin_Num  Specifies the pin number to be queried. Refer to @ref Pin_Number.
+ *
+ * @return The wake-up polarity of the specified pin. Refer to @ref WAKEUP_POLARITY.
+ *
+ * <b>Example usage</b>
+ * @code{.c}
+ *
+ * void board_init(void)
+ * {
+ *     SystemWakeUpPolarity_TypeDef polarity = System_GetWakeUpPinPolarity(P0_0);
+ * }
+ * @endcode
+ */
+SystemWakeUpPolarity_TypeDef System_GetWakeUpPinPolarity(uint8_t Pin_Num);
 
 #if (PAD_SUPPORT_ADPATER_WAKEUP == 1 | PAD_SUPPORT_MFB_WAKEUP == 1)
 /**

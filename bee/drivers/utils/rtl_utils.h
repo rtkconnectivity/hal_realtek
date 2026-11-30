@@ -25,20 +25,17 @@ extern "C" {
 /*============================================================================*
  *                         Types
 *============================================================================*/
-/** \defgroup UTILS       UTILS
-  * \brief
-  * \{
-  */
-
-/** \defgroup UTILS_Exported_Constants UTILS Exported Constants
-  * \brief
-  * \{
-  */
+/**
+ * @defgroup UTILS UTILS
+ * @brief Common utility types and macros.
+ * @ingroup PERIPH_DRIVER
+ * @{
+ */
 
 /**
- * \defgroup    ITStatus ITStatus
- * \{
- * \ingroup     UTILS_Exported_Constants
+ * @defgroup    UTILS_ITSTATUS ITStatus
+ * @brief       Flag and interrupt status.
+ * @{
  */
 typedef enum
 {
@@ -46,14 +43,12 @@ typedef enum
     SET = !RESET
 } FlagStatus, ITStatus;
 
-/** End of ITStatus
-  * \}
-  */
+/** @} */ /* End of group UTILS_ITSTATUS */
 
 /**
- * \defgroup    FunctionalState FunctionalState
- * \{
- * \ingroup     UTILS_Exported_Constants
+ * @defgroup    UTILS_FUNCTIONAL_STATE FunctionalState
+ * @brief       Functional state.
+ * @{
  */
 typedef enum
 {
@@ -61,34 +56,24 @@ typedef enum
     ENABLE = !DISABLE
 } FunctionalState;
 
+/** @brief Check if the input parameter is valid. @hideinitializer */
 #define IS_FUNCTIONAL_STATE(STATE) (((STATE) == DISABLE) || ((STATE) == ENABLE))
 
-/** End of FunctionalState
-  * \}
-  */
-
-/** End of UTILS_Exported_Constants
-  * \}
-  */
+/** @} */ /* End of group UTILS_FUNCTIONAL_STATE */
 
 /*============================================================================*
  *                         Functions
  *============================================================================*/
-/** \defgroup UTILS_Exported_Functions UTILS Exported Functions
-  * \brief
-  * \{
-  */
-
 /* Uncomment the line below to expanse the "assert_param" macro in the
    Standard Peripheral Library drivers code */
 //#define USE_FULL_ASSERT
 
 /**
-  * \brief  The assert_param macro is used for function's parameters check.
-  * \param  expr: If expr is false, it calls assert_failed function which reports
+  * @brief  The assert_param macro is used for function's parameters check.
+  * @param  expr If expr is false, it calls assert_failed function which reports
   *         the name of the source file and the source line number of the call
   *         that failed. If expr is true, it returns no value.
-  * \retval None
+  * @retval None
   */
 #ifdef USE_FULL_ASSERT
 #define assert_param(expr) ((expr) ? (void)0 : io_assert_failed((uint8_t *)__FILE__, __LINE__))
@@ -97,13 +82,8 @@ void io_assert_failed(uint8_t *file, uint32_t line);
 #define assert_param(expr) ((void)0)
 #endif /* USE_FULL_ASSERT */
 
-/** End of UTILS_Exported_Functions
-  * \}
-  */
+/** @} */ /* End of group UTILS */
 
-/** End of UTILS
-  * \}
-  */
 #ifdef __cplusplus
 }
 #endif

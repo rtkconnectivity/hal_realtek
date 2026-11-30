@@ -990,9 +990,15 @@ void GPIO_RAPModeCmd(GPIO_TypeDef *GPIOx, uint32_t GPIO_Pin, FunctionalState New
  */
 void GPIO_ActionTrigger(GPIO_TypeDef *GPIOx, uint32_t GPIO_Pin, uint32_t Action);
 
+#endif
+
 #if (GPIO_SUPPORT_RAP_EVENT_CONTROL == 1)
 /**
  * @brief Enable or disable the RAP event of the specified GPIO pin.
+ *
+ * @note The event is generated on the rising/falling edge (according to the polarity) or when the
+ *       self-trigger condition is met. The GPIO interrupt must be enabled when using the event,
+ *       the interrupt mask and clear do not affect the event.
  *
  * @param[in] GPIOx     Specifies the GPIO port. Refer to @ref GPIO_DECLARATION.
  * @param[in] GPIO_Pin  Specifies the GPIO pins to be configured. Refer to @ref GPIO_PINS_DEFINE.
@@ -1009,6 +1015,24 @@ void GPIO_ActionTrigger(GPIO_TypeDef *GPIOx, uint32_t GPIO_Pin, uint32_t Action)
  */
 void GPIO_RAPEventCmd(GPIO_TypeDef *GPIOx, uint32_t GPIO_Pin, FunctionalState NewState);
 #endif
+
+#if (GPIO_SUPPORT_DATA_TOGGLE == 1)
+/**
+ * @brief Toggle the output data of the specified GPIO pins.
+ *
+ * @param[in] GPIOx     Specifies the GPIO port. Refer to @ref GPIO_DECLARATION.
+ * @param[in] GPIO_Pin  Specifies the GPIO pins to be toggled. Refer to @ref GPIO_PINS_DEFINE.
+ *
+ * <b>Example usage</b>
+ * @code{.c}
+ *
+ * void gpio_demo(void)
+ * {
+ *     GPIO_ToggleBits(GPIOA, GPIO_GetPinBit(P0_0));
+ * }
+ * @endcode
+ */
+void GPIO_ToggleBits(GPIO_TypeDef *GPIOx, uint32_t GPIO_Pin);
 #endif
 
 #if (GPIO_SUPPORT_AUTO_CLOCK == 1)

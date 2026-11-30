@@ -186,7 +186,7 @@ typedef union
  * @{
  * @ingroup     PINMUX_DRIVER
  */
-/******************* Reference: Bee5_pin_mux_20241231A-bitfile0103.xlsx *******************/
+/******************* Reference: RTL87x2J_pin_mux_20241231A-bitfile0103.xlsx *******************/
 #define IDLE_MODE                  0
 #define UART0_TX                   1
 #define UART0_RX                   2

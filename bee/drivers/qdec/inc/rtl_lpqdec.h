@@ -244,7 +244,7 @@ typedef struct
 /**
  * @brief Deinitializes the LPQDEC peripheral registers to their default reset values.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  *
  * <b>Example usage</b>
  * @code{.c}
@@ -261,7 +261,7 @@ void LPQDEC_DeInit(LPQDEC_TypeDef *LPQDECx);
  * @brief Initializes the LPQDEC peripheral according to the specified
  *        parameters in the LPQDEC_InitStruct.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_InitStruct Pointer to an LPQDEC_InitStruct structure that
  *            contains the configuration information for the specified LPQDEC peripheral.
  *
@@ -308,7 +308,7 @@ void LPQDEC_StructInit(LPQDEC_InitTypeDef *LPQDEC_InitStruct);
 /**
  * @brief Enable or disable LPQDEC Function.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_AXIS Specifies the LPQDEC axis.
  *            This parameter can be one of the following values:
  *            - LPQDEC_AXIS_X: The LPQDEC X axis.
@@ -331,7 +331,7 @@ void LPQDEC_Cmd(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_AXIS, FunctionalState N
 /**
  * @brief Enables or disables the specified LPQDEC interrupts.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_INT Specifies the LPQDEC interrupts sources to be enabled or disabled.
  *            This parameter can be one of the following values:
  *            - LPQDEC_X_INT_NEW_DATA: The counter interrupt for X axis.
@@ -353,7 +353,7 @@ void LPQDEC_INTConfig(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_INT, FunctionalSt
 /**
  * @brief Enables or disables mask the specified LPQDEC axis interrupts.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_MASK Specifies the LPQDEC interrupts mask.
  *            This parameter can be one or logical OR of the following values:
  *            - LPQDEC_X_INT_MASK_NEW_DATA: The LPQDEC CNT interrupt mask.
@@ -375,7 +375,7 @@ void LPQDEC_MaskINTConfig(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_MASK, Functio
 /**
  * @brief Enables or disables interrupt signal to CPU NVIC.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] NewState New state of the specified LPQDEC interrupts mask.
  *            This parameter can be: ENABLE or DISABLE.
  *
@@ -393,7 +393,7 @@ void LPQDEC_NVICCmd(LPQDEC_TypeDef *LPQDECx, FunctionalState NewState);
 /**
  * @brief Enables or disables wakeup system.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] NewState New state of the specified LPQDEC interrupts mask.
  *            This parameter can be: ENABLE or DISABLE.
  *
@@ -411,7 +411,7 @@ void LPQDEC_WakeUpCmd(LPQDEC_TypeDef *LPQDECx, FunctionalState NewState);
 /**
  * @brief Checks whether the specified LPQDEC flag is set or not.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_FLAG Specifies the flag to check.
  *            This parameter can be one of the following values:
  *            - LPQDEC_X_INT_FLAG_NEW_DATA: Status of the counter interrupt for X axis.
@@ -437,7 +437,7 @@ FlagStatus LPQDEC_GetFlagState(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_FLAG);
 /**
  * @brief Clear LPQDEC interrupt pending bit.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_CLR_INT Specifies the flag to clear.
  *            This parameter can be any combination of the following values:
  *            - LPQDEC_X_INT_CLEAR_ILLEGAL: The illegal interrupt for X axis.
@@ -462,7 +462,7 @@ void LPQDEC_ClearINTPendingBit(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_CLR_INT)
 /**
  * @brief Clear LPQDEC counter.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_CLEAR Specifies the counter to clear.
  *            This parameter can be one of the following values:
  *            - LPQDEC_X_CLEAR_ILLEGAL_COUNTER: The illegal counter for X axis.
@@ -485,7 +485,7 @@ void LPQDEC_ClearCounter(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_CLEAR);
 /**
  * @brief Get LPQDEC X-Axis direction.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_AXIS Specifies the LPQDEC axis.
  *            This parameter can be one of the following values:
  *            - LPQDEC_AXIS_X: The LPQDEC X axis.
@@ -508,7 +508,7 @@ bool LPQDEC_GetAxisDirection(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_AXIS);
 /**
  * @brief Get LPQDEC X-Axis count.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_AXIS Specifies the LPQDEC axis.
  *            This parameter can be one of the following values:
  *            - LPQDEC_AXIS_X: The LPQDEC X axis.
@@ -529,7 +529,7 @@ uint16_t LPQDEC_GetAxisCount(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_AXIS);
 /**
  * @brief Pause or resume LPQDEC Axis x.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  * @param[in] LPQDEC_AXIS Specifies the LPQDEC axis.
  *            This parameter can be one of the following values:
  *            - LPQDEC_AXIS_X: The LPQDEC X axis.
@@ -553,7 +553,7 @@ void LPQDEC_CounterPauseCmd(LPQDEC_TypeDef *LPQDECx, uint32_t LPQDEC_AXIS,
 /**
  * @brief Get current state of phase.
  *
- * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_Declaration.
+ * @param[in] LPQDECx Select the LPQDEC peripheral. @ref LPQDEC_DECLARATION.
  *
  * @return The current state of phase, refer to @ref LPQDECPhase_TypeDef.
  * @retval LPQDEC_PHASE_MODE0 Phase 00.

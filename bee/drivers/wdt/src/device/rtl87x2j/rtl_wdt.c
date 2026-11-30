@@ -80,7 +80,7 @@ void WDT_Enable(void)
 {
     WDT_CTL_TypeDef wdt_ctl = {.d32 = WDT->WDT_CTL};
     wdt_ctl.b.wdt_en = 1;
-    wdt_ctl.b.wdt_to = 1;
+    wdt_ctl.b.wdt_to = 0;
     WDT->WDT_CTL = wdt_ctl.d32;
 }
 
@@ -91,7 +91,7 @@ void WDT_Disable(void)
 {
     WDT_CTL_TypeDef wdt_ctl = {.d32 = WDT->WDT_CTL};
     wdt_ctl.b.wdt_en = 0;
-    wdt_ctl.b.wdt_to = 1;
+    wdt_ctl.b.wdt_to = 0;
     WDT->WDT_CTL = wdt_ctl.d32;
 }
 
@@ -108,10 +108,20 @@ void WDT_Kick(void)
   */
 void WDT_ClearINTPendingBit(void)
 {
+    bool was_enabled = WDT_IsEnable();
+
+    /* While counter == limit, HW set of wdt_to overrides W1C.
+       Disable first to clear the counter, then W1C in a separate write. */
+    WDT_Disable();
 
     WDT_CTL_TypeDef wdt_ctl = {.d32 = WDT->WDT_CTL};
     wdt_ctl.b.wdt_to = 1;
     WDT->WDT_CTL = wdt_ctl.d32;
+
+    if (was_enabled)
+    {
+        WDT_Enable();
+    }
 }
 
 /**

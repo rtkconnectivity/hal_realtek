@@ -71,7 +71,7 @@ typedef struct            /*!< CAN Structure */
  *============================================================================*/
 /** @defgroup CAN_DECLARATION CAN Declaration
   * @{
-  * @ingroup  CAN_Exported_Constants
+  * @ingroup  CAN_DRIVER
   */
 
 #define CAN0                       ((CAN_TypeDef *) CAN_BASE)   /**< CAN0 peripheral instance. */
@@ -749,7 +749,7 @@ typedef struct
 /**
  * @defgroup CAN_CLOCK_DIVIDER CAN Clock Divider
  * @{
- * @ingroup  CAN_Exported_Constants
+ * @ingroup  CAN_DRIVER
  */
 typedef enum
 {
@@ -766,7 +766,7 @@ typedef enum
 /**
  * @defgroup CAN_CONSTANTS_WRAPPER CAN Constants Wrapper
  * @{
- * @ingroup  CAN_Exported_Constants
+ * @ingroup  CAN_DRIVER
  */
 
 #define CAN_CLK_DIV_1              CAN_CLOCK_DIVIDER_1  /**< Alias for CAN_CLOCK_DIVIDER_1. */
@@ -777,7 +777,7 @@ typedef enum
 /**
  * @defgroup CAN_CLOCK_SOURCE CAN Clock Source
  * @{
- * @ingroup  CAN_Exported_Constants
+ * @ingroup  CAN_DRIVER
  */
 typedef enum
 {
@@ -792,7 +792,7 @@ typedef enum
 /**
  * @defgroup CAN_FRAME_IDE_MASK CAN Frame IDE Mask
  * @{
- * @ingroup  CAN_Exported_Constants
+ * @ingroup  CAN_DRIVER
  */
 typedef enum
 {
@@ -805,7 +805,7 @@ typedef enum
 /**
  * @defgroup CAN_FRAME_RTR_MASK CAN Frame RTR Mask
  * @{
- * @ingroup  CAN_Exported_Constants
+ * @ingroup  CAN_DRIVER
  */
 typedef enum
 {
@@ -818,7 +818,7 @@ typedef enum
 /**
  * @defgroup CAN_FRAME_ID_MASK CAN Frame ID Mask
  * @{
- * @ingroup  CAN_Exported_Constants
+ * @ingroup  CAN_DRIVER
  */
 typedef enum
 {
@@ -832,7 +832,7 @@ typedef enum
 /**
  * @defgroup CAN_LOW_POWER_CLOCK_DIVIDER CAN Low Power Clock Divider
  * @{
- * @ingroup  CAN_Exported_Constants
+ * @ingroup  CAN_DRIVER
  */
 typedef enum
 {

@@ -20,6 +20,7 @@ extern "C" {
 #define KEYSCAN_SUPPORT_ROW_LEVEL_CONFIGURE    (1)
 #define KEYSCAN_SUPPORT_RAP_FUNCTION           (1)
 #define KEYSCAN_SUPPORT_AUTO_CLOCK             (1)
+#define KEYSCAN_SUPPORT_PPU_WAKEUP             (1)
 
 #define KEYSCAN_FIFO_DEPTH                     (108)
 

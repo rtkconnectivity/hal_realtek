@@ -114,8 +114,7 @@ typedef struct
                                    ((PERIPH) == SPI1_HS))
 
 /** @brief Check if the input parameter is valid. @hideinitializer */
-#define IS_SPI_ALL_PERIPH(PERIPH) (IS_SPIM_PERIPH(PERIPH) || \
-                                   IS_SPIS_PERIPH(PERIPH))
+#define IS_SPI_ALL_PERIPH(PERIPH) (IS_SPIM_PERIPH(PERIPH))
 
 /* Shared reg base: SPI0 is slave per its Mode field, so detection is a runtime check. */
 #define SPI_SUPPORT_INDEPENDENT_SLAVE   (0)
@@ -1135,11 +1134,8 @@ typedef enum
  * @{
  * @ingroup  SPI_DRIVER
  *
- * @note SPI2 clock divider only supports:
- *       - SPI_CLOCK_DIV_1
- *       - SPI_CLOCK_DIV_2
- *       - SPI_CLOCK_DIV_4
- *       - SPI_CLOCK_DIV_8
+ * @note SPI2 clock divider only supports SPI_CLOCK_DIV_1, SPI_CLOCK_DIV_2,
+ *       SPI_CLOCK_DIV_4 and SPI_CLOCK_DIV_8.
  */
 typedef enum
 {
