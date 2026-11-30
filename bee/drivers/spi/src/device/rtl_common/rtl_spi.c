@@ -34,6 +34,35 @@ extern void SPI_SPI1AHBBridgeConfig(FunctionalState NewState);
 #if (SPI2_SUPPORT_HS == 1)
 extern void SPI_SPI2AHBBridgeConfig(FunctionalState NewState);
 #endif
+#if (SPI3_SUPPORT_HS == 1)
+extern void SPI_SPI3AHBBridgeConfig(FunctionalState NewState);
+#endif
+
+#if (SPI_SUPPORT_WRAP_MODE == 1) && (SPI_WRAP_MODE_RX_THD_LIMIT == 1)
+/**
+  * \brief  Get the RX FIFO threshold level which meets the wrapper mode limitation.
+  *         Wrapper mode in full duplex requires RX threshold level + 1 >= TX NDF.
+  *         If TX NDF exceeds SPI_RX_FIFO_SIZE - 1, the RX threshold level is set to
+  *         SPI_RX_FIFO_SIZE - 1. TX only mode has no such limitation.
+  * \param  rx_thd: RX FIFO threshold level configured by user.
+  * \param  tx_ndf: Number of data frames in wrapper mode, from 1 to 65536.
+  * \return RX FIFO threshold level to be written to RXFTLR.
+  */
+static uint32_t SPI_WrapModeGetRxThreshold(uint32_t rx_thd, uint32_t tx_ndf)
+{
+    if ((tx_ndf > 0) && (rx_thd + 1 < tx_ndf))
+    {
+        rx_thd = tx_ndf - 1;
+    }
+
+    if (rx_thd > SPI_RX_FIFO_SIZE - 1)
+    {
+        rx_thd = SPI_RX_FIFO_SIZE - 1;
+    }
+
+    return rx_thd;
+}
+#endif
 /*============================================================================*
  *                           Public Functions
  *============================================================================*/
@@ -196,6 +225,16 @@ void SPI_Init(SPI_TypeDef *SPIx, SPI_InitTypeDef *SPI_InitStruct)
             SPI_SPI2AHBBridgeConfig(ENABLE);
         }
 #endif
+#if (SPI3_SUPPORT_HS == 1)
+        if (SPIx == SPI3)
+        {
+            SPI_SPI3AHBBridgeConfig(DISABLE);
+        }
+        else if (SPIx == SPI3_HS)
+        {
+            SPI_SPI3AHBBridgeConfig(ENABLE);
+        }
+#endif
         /* Configure SPI master mode parameters */
         SPI_M_CTRL0_TypeDef spi_0x00 = {.d32 = SPIx->SPI_M_S_CTRL0};
 #if (SPI_FIXED_FRAME_FORMAT == 0)
@@ -320,6 +359,15 @@ void SPI_Init(SPI_TypeDef *SPIx, SPI_InitTypeDef *SPI_InitStruct)
     /*set Rx full level*/
     SPI_RXFTLR_TypeDef spi_0x1c = {.d32 = SPIx->SPI_RXFTLR};
     spi_0x1c.b.rft = SPI_InitStruct->SPI_RxThresholdLevel;
+#if (SPI_SUPPORT_WRAP_MODE == 1) && (SPI_WRAP_MODE_RX_THD_LIMIT == 1)
+    if (IS_SPIM_PERIPH(SPIx) && SPI_InitStruct->SPI_WrapModeEn &&
+        (SPI_InitStruct->SPI_Direction == SPI_DIRECTION_FULLDUPLEX))
+    {
+        /* Wrapper mode limitation in full duplex: RX threshold level + 1 >= TX NDF */
+        spi_0x1c.b.rft = SPI_WrapModeGetRxThreshold(SPI_InitStruct->SPI_RxThresholdLevel,
+                                                    SPI_InitStruct->SPI_TXNDF);
+    }
+#endif
 
     /* Config SPI dma mode */
     SPI_DMACR_TypeDef spi_0x4c = {.d32 = SPIx->SPI_DMACR};
@@ -1220,6 +1268,17 @@ void SPI_WrapModeSetTxNdf(SPI_TypeDef *SPIx, uint16_t tx_ndf)
     SPI_WRAP_CTRL_TypeDef spi_0x200 = {.d32 = SPIx->SPI_WRAP_CTRL};
     spi_0x200.b.mst_tx_ndf = tx_ndf - 1;
     SPIx->SPI_WRAP_CTRL = spi_0x200.d32;
+
+#if (SPI_WRAP_MODE_RX_THD_LIMIT == 1)
+    /* Wrapper mode limitation in full duplex: RX threshold level + 1 >= TX NDF */
+    SPI_M_CTRL0_TypeDef spi_0x00 = {.d32 = SPIx->SPI_M_S_CTRL0};
+    if (spi_0x200.b.wrap_ctrl_mode && (spi_0x00.b.tmod == SPI_DIRECTION_FULLDUPLEX))
+    {
+        SPI_RXFTLR_TypeDef spi_0x1c = {.d32 = SPIx->SPI_RXFTLR};
+        spi_0x1c.b.rft = SPI_WrapModeGetRxThreshold(spi_0x1c.b.rft, tx_ndf);
+        SPIx->SPI_RXFTLR = spi_0x1c.d32;
+    }
+#endif
 }
 
 /**
@@ -1234,6 +1293,24 @@ void SPI_WrapModeResetTxFIFO(SPI_TypeDef *SPIx)
 
     SPI_WRAP_CTRL_TypeDef spi_0x200 = {.d32 = SPIx->SPI_WRAP_CTRL};
     spi_0x200.b.tx_fifo_rst = 1;
+    SPIx->SPI_WRAP_CTRL = spi_0x200.d32;
+}
+
+/**
+ * @brief Enable or disable SPI wrap mode at runtime.
+ *
+ * @param[in] SPIx  Select the SPI peripheral, refer to @ref SPI_DECLARATION.
+ * @param[in] NewState  New state of wrap mode.
+ *            This parameter can be: ENABLE or DISABLE.
+ */
+void SPI_WrapModeCmd(SPI_TypeDef *SPIx, FunctionalState NewState)
+{
+    /* Check the parameters */
+    assert_param(IS_SPI_ALL_PERIPH(SPIx));
+    assert_param(IS_FUNCTIONAL_STATE(NewState));
+
+    SPI_WRAP_CTRL_TypeDef spi_0x200 = {.d32 = SPIx->SPI_WRAP_CTRL};
+    spi_0x200.b.wrap_ctrl_mode = NewState;
     SPIx->SPI_WRAP_CTRL = spi_0x200.d32;
 }
 
@@ -1435,5 +1512,31 @@ void SPI_SendRepeatData(SPI_TypeDef *SPIx, uint32_t data_l, uint32_t data_h)
 
 #endif
 
+#if (SPI_SUPPORT_AUX_WAIT_NUM == 1)
 
+void SPI_SetAuxWaitNum(SPI_TypeDef *SPIx, uint16_t num)
+{
+    /* Check the parameters */
+    assert_param(IS_SPI_ALL_PERIPH(SPIx));
+
+    SPI_WRAP_AWAIT_NUM_TypeDef spi_0x250 = {.d32 = SPIx->SPI_WRAP_AWAIT_NUM};
+    spi_0x250.b.aux_wait_num = num;
+    SPIx->SPI_WRAP_AWAIT_NUM = spi_0x250.d32;
+}
+
+#endif
+
+#if (SPI_SUPPORT_CS_ACT_NUM == 1)
+
+void SPI_SetCSActNum(SPI_TypeDef *SPIx, uint8_t num)
+{
+    /* Check the parameters */
+    assert_param(IS_SPI_ALL_PERIPH(SPIx));
+
+    SPI_WRAP_CSACT_NUM_TypeDef spi_0x254 = {.d32 = SPIx->SPI_WRAP_CSACT_NUM};
+    spi_0x254.b.cs_act_num = num;
+    SPIx->SPI_WRAP_CSACT_NUM = spi_0x254.d32;
+}
+
+#endif
 

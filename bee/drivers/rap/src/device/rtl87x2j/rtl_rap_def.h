@@ -463,38 +463,20 @@ typedef struct
 /*============================================================================*
  *                          RAP Declaration
  *============================================================================*/
-/** @addtogroup RAP
-  * \brief
-  * \{
-  */
-
-/** \defgroup RAP_Exported_Constants RAP Exported Constants
-  * \brief
-  * \{
-  */
-
-/** \defgroup RAP_Declaration RAP Declaration
-  * \{
-  * \ingroup  RAP_Exported_Constants
+/** @defgroup RAP_DECLARATION RAP Declaration
+  * @{
+  * @ingroup  RAP_DRIVER
   */
 
 #define RAP                     ((RAP_TypeDef *) RAP_BASE)
 
+/** @brief Check if the input parameter is valid. @hideinitializer */
 #define IS_RAP_PERIPH(PERIPH)   (((PERIPH) == RAP))
 
 #define RAP_STATUS              ((RAPSTATUS_TypeDef *) (SOC_VENDOR_REG_BASE + 0x2EC))
 
-/** End of RAP_Declaration
-  * \}
-  */
+/** @} */ /* End of group RAP_DECLARATION */
 
-/** End of RAP_Exported_Constants
-  * \}
-  */
-
-/** End of RAP
-  * \}
-  */
 /*============================================================================*
  *                          RAP Punblic Defines
  *============================================================================*/

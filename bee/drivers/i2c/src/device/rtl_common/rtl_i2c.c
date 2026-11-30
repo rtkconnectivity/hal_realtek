@@ -9,6 +9,7 @@
  *============================================================================*/
 #include "rtl_i2c.h"
 #include "rtl_rcc.h"
+#include "timestamp.h"
 
 /*============================================================================*
  *                           Private Functions
@@ -489,6 +490,300 @@ void I2C_ClearINTPendingBit(I2C_TypeDef *I2Cx, uint16_t I2C_IT)
             break;
         }
     }
+}
+
+I2C_Status I2C_WaitForFIFO(I2C_TypeDef *I2Cx, uint32_t I2C_FLAG)
+{
+    uint8_t index = I2C_GetIndex(I2Cx);
+    uint32_t time_out_us = I2C_TimeOutUs[index];
+    uint32_t start_timestamp_us = 0;
+    uint32_t now_timestamp_us = 0;
+
+    /* Wait until the FIFO condition selected by I2C_FLAG becomes true:
+     * - TX: writable (TX FIFO Not Full, space available)
+     * - RX: readable (RX FIFO Not Empty, data available)
+     */
+    start_timestamp_us = timestamp_get_us();
+    while ((I2Cx->IC_STATUS & I2C_FLAG) == 0)
+    {
+        I2C_Status status = I2C_CheckAbortStatus(I2Cx);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+
+        now_timestamp_us = timestamp_get_us();
+        if ((uint32_t)(now_timestamp_us - start_timestamp_us) >= time_out_us)
+        {
+            return I2C_ERR_TIMEOUT;
+        }
+    }
+
+    return I2C_CheckAbortStatus(I2Cx);
+}
+
+I2C_Status I2C_WaitTXIdle(I2C_TypeDef *I2Cx)
+{
+    uint8_t index = I2C_GetIndex(I2Cx);
+    uint32_t time_out_us = I2C_TimeOutUs[index];
+    uint32_t start_timestamp_us = 0;
+    uint32_t now_timestamp_us = 0;
+
+    /* Wait until the transmit is fully completed:
+     * - Bus becomes idle (ACTIVITY == 0)
+     * - TX FIFO is empty (TFE == 1)
+     */
+    start_timestamp_us = timestamp_get_us();
+    while (((I2Cx->IC_STATUS & I2C_FLAG_ACTIVITY) != 0) ||
+           ((I2Cx->IC_STATUS & I2C_FLAG_TFE) == 0))
+    {
+        I2C_Status status = I2C_CheckAbortStatus(I2Cx);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+
+        now_timestamp_us = timestamp_get_us();
+        if ((uint32_t)(now_timestamp_us - start_timestamp_us) >= time_out_us)
+        {
+            return I2C_ERR_TIMEOUT;
+        }
+    }
+
+    /* An abort can make ACTIVITY clear and TFE set between the last abort
+     * check and the next loop condition. Check once more before success. */
+    return I2C_CheckAbortStatus(I2Cx);
+}
+
+
+/**
+ * @brief Send data in master mode through the I2Cx peripheral.
+ *
+ * @param[in] I2Cx  Select the I2C peripheral, refer to @ref I2C_DECLARATION.
+ * @param[in] pBuf  Pointer to the data buffer to be transmitted.
+ * @param[in] len   Data length to send.
+ *
+ * @return The status of I2Cx, refer to @ref I2C_STATUS.
+ * @retval I2C_SUCCESS              I2C transfer success.
+ * @retval I2C_ARB_LOST             Master or slave transmitter has lost arbitration.
+ * @retval I2C_ABRT_MASTER_DIS      Master operation initiated with the master mode disabled.
+ * @retval I2C_ABRT_TXDATA_NOACK    Transmitted data byte was not acknowledged by the slave.
+ * @retval I2C_ABRT_10ADDR2_NOACK   Second byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_10ADDR1_NOACK   First byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_7B_ADDR_NOACK   7-bit address was not acknowledged by any slave.
+ * @retval I2C_ERR_TIMEOUT          I2C transfer timeout error.
+ */
+I2C_Status I2C_MasterWrite(I2C_TypeDef *I2Cx, uint8_t *pBuf, uint16_t len)
+{
+    /* Check the parameters */
+    assert_param(IS_I2C_ALL_PERIPH(I2Cx));
+
+    I2C_Status status = I2C_SUCCESS;
+
+    for (uint16_t i = 0; i < len; i++)
+    {
+        uint32_t cmd = *pBuf++;
+        if (i == (len - 1))
+        {
+            cmd |= I2C_CMD_STOP_BIT;
+        }
+        I2Cx->IC_DATA_CMD = cmd;
+
+        status = I2C_WaitForFIFO(I2Cx, I2C_FLAG_TFNF);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+    }
+
+    return I2C_WaitTXIdle(I2Cx);
+}
+
+/**
+ * @brief Send data from two buffers in master mode through the I2Cx peripheral.
+ *
+ * @param[in] I2Cx   Select the I2C peripheral, refer to @ref I2C_DECLARATION.
+ * @param[in] pBuf   Pointer to the first data buffer to be transmitted.
+ * @param[in] len    First data buffer length to send.
+ * @param[in] pbuf2  Pointer to the second data buffer to be transmitted.
+ * @param[in] len2   Second data buffer length to send.
+ *
+ * @return The status of I2Cx, refer to @ref I2C_STATUS.
+ * @retval I2C_SUCCESS              I2C transfer success.
+ * @retval I2C_ARB_LOST             Master or slave transmitter has lost arbitration.
+ * @retval I2C_ABRT_MASTER_DIS      Master operation initiated with the master mode disabled.
+ * @retval I2C_ABRT_TXDATA_NOACK    Transmitted data byte was not acknowledged by the slave.
+ * @retval I2C_ABRT_10ADDR2_NOACK   Second byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_10ADDR1_NOACK   First byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_7B_ADDR_NOACK   7-bit address was not acknowledged by any slave.
+ * @retval I2C_ERR_TIMEOUT          I2C transfer timeout error.
+ */
+I2C_Status I2C_MasterWriteDevice(I2C_TypeDef *I2Cx, uint8_t *pBuf, uint16_t len, uint8_t *pbuf2,
+                                 uint32_t len2)
+{
+    /* Check the parameters */
+    assert_param(IS_I2C_ALL_PERIPH(I2Cx));
+    I2C_Status status = I2C_SUCCESS;
+
+    /* Write in the DR register the data to be sent */
+    for (uint16_t i = 0; i < len; i++)
+    {
+        I2Cx->IC_DATA_CMD = *pBuf++;
+
+        status = I2C_WaitForFIFO(I2Cx, I2C_FLAG_TFNF);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+    }
+
+    for (uint16_t i = 0; i < len2; i++)
+    {
+        uint32_t cmd = *pbuf2++;
+        if (i == (len2 - 1))
+        {
+            cmd |= I2C_CMD_STOP_BIT;
+        }
+        I2Cx->IC_DATA_CMD = cmd;
+
+        status = I2C_WaitForFIFO(I2Cx, I2C_FLAG_TFNF);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+    }
+
+    return I2C_WaitTXIdle(I2Cx);
+}
+
+/**
+ * @brief Read data in master mode through the I2Cx peripheral.
+ *
+ * @param[in] I2Cx   Select the I2C peripheral, refer to @ref I2C_DECLARATION.
+ * @param[out] pBuf  Data buffer to receive data.
+ * @param[in] len    Read data length.
+ *
+ * @return The status of I2Cx, refer to @ref I2C_STATUS.
+ * @retval I2C_SUCCESS              I2C transfer success.
+ * @retval I2C_ARB_LOST             Master or slave transmitter has lost arbitration.
+ * @retval I2C_ABRT_MASTER_DIS      Master operation initiated with the master mode disabled.
+ * @retval I2C_ABRT_TXDATA_NOACK    Transmitted data byte was not acknowledged by the slave.
+ * @retval I2C_ABRT_10ADDR2_NOACK   Second byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_10ADDR1_NOACK   First byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_7B_ADDR_NOACK   7-bit address was not acknowledged by any slave.
+ * @retval I2C_ERR_TIMEOUT          I2C transfer timeout error.
+ */
+I2C_Status I2C_MasterRead(I2C_TypeDef *I2Cx, uint8_t *pBuf, uint16_t len)
+{
+    /* Check the parameters */
+    assert_param(IS_I2C_ALL_PERIPH(I2Cx));
+
+    I2C_Status status = I2C_SUCCESS;
+
+    if (len == 0)
+    {
+        return status;
+    }
+
+    /* Issue the first read cmd. If only one byte is requested, append STOP immediately. */
+    uint32_t cmd = 0x0 | I2C_CMD_READ_BIT;
+    if (len == 1)
+    {
+        cmd |= I2C_CMD_STOP_BIT;
+    }
+    I2Cx->IC_DATA_CMD = cmd;
+
+    for (uint16_t i = 1; i < len; i++)
+    {
+        /* Issue the remaining read cmd. */
+        cmd = 0x0 | I2C_CMD_READ_BIT;
+        if (i == (len - 1))
+        {
+            cmd |= I2C_CMD_STOP_BIT;
+        }
+        I2Cx->IC_DATA_CMD = cmd;
+
+        /* Read byte produced by the read. */
+        status = I2C_WaitForFIFO(I2Cx, I2C_FLAG_RFNE);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+        *pBuf++ = (uint8_t)I2Cx->IC_DATA_CMD;
+    }
+
+    /* Read the final byte produced by the last command. */
+    status = I2C_WaitForFIFO(I2Cx, I2C_FLAG_RFNE);
+    if (status != I2C_SUCCESS)
+    {
+        return status;
+    }
+    *pBuf = (uint8_t)I2Cx->IC_DATA_CMD;
+
+    return status;
+}
+
+/**
+ * @brief Send and read data in master mode through the I2Cx peripheral.
+ *
+ * @note Read data with a timeout mechanism.
+ *
+ * @param[in] I2Cx       Select the I2C peripheral, refer to @ref I2C_DECLARATION.
+ * @param[in] pWriteBuf  Data buffer to send before read.
+ * @param[in] Writelen   Send data length.
+ * @param[out] pReadBuf  Data buffer to receive.
+ * @param[in] Readlen    Receive data length.
+ *
+ * @return The status of I2Cx, refer to @ref I2C_STATUS.
+ * @retval I2C_SUCCESS              I2C transfer success.
+ * @retval I2C_ARB_LOST             Master or slave transmitter has lost arbitration.
+ * @retval I2C_ABRT_MASTER_DIS      Master operation initiated with the master mode disabled.
+ * @retval I2C_ABRT_TXDATA_NOACK    Transmitted data byte was not acknowledged by the slave.
+ * @retval I2C_ABRT_10ADDR2_NOACK   Second byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_10ADDR1_NOACK   First byte of the 10-bit address was not acknowledged by any slave.
+ * @retval I2C_ABRT_7B_ADDR_NOACK   7-bit address was not acknowledged by any slave.
+ * @retval I2C_ERR_TIMEOUT          I2C transfer timeout error.
+ */
+I2C_Status I2C_RepeatRead(I2C_TypeDef *I2Cx, uint8_t *pWriteBuf, uint16_t Writelen,
+                          uint8_t *pReadBuf, uint16_t Readlen)
+{
+    /* Check the parameters */
+    assert_param(IS_I2C_ALL_PERIPH(I2Cx));
+
+    I2C_Status status = I2C_SUCCESS;
+
+    for (uint16_t i = 0; i < Writelen; i++)
+    {
+        I2Cx->IC_DATA_CMD = *pWriteBuf++;
+
+        status = I2C_WaitForFIFO(I2Cx, I2C_FLAG_TFNF);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+    }
+
+    for (uint16_t i = 0; i < Readlen; i++)
+    {
+        /* Issue the read cmd. */
+        uint32_t cmd = 0x0 | I2C_CMD_READ_BIT;
+        if (i == (Readlen - 1))
+        {
+            cmd |= I2C_CMD_STOP_BIT;
+        }
+        I2Cx->IC_DATA_CMD = cmd;
+
+        /* Read byte produced by the read. */
+        status = I2C_WaitForFIFO(I2Cx, I2C_FLAG_RFNE);
+        if (status != I2C_SUCCESS)
+        {
+            return status;
+        }
+        *pReadBuf++ = (uint8_t)I2Cx->IC_DATA_CMD;
+    }
+
+
+    return status;
 }
 
 /**

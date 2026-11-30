@@ -37,37 +37,23 @@ extern "C" {
 /*============================================================================*
  *                         Types
  *============================================================================*/
-/**
- * @defgroup NVIC_Exported_Types NVIC Exported Types
- * @{
- * @ingroup  NVIC
- */
 
 /**
  * @brief       NVIC init structure definition.
- *
- * @ingroup     NVIC_Exported_Types
  */
 
 typedef struct
 {
     int NVIC_IRQChannel;                    /*!< Specify the IRQ channel.
-                                                 This parameter can be a value of @ref IRQn_Type and @ref GPIO_IRQn. */
+                                                 This parameter can be a value of @ref IRQn_Type and @ref GPIO_IRQN. */
     uint32_t NVIC_IRQChannelPriority;       /*!< Specify the priority for the IRQ channel.
                                                  This parameter can be a value between 0 and x as described in the table.*/
     FunctionalState NVIC_IRQChannelCmd;     /*!< Specify the IRQ channel to be enabled or disabled.*/
 } NVIC_InitTypeDef;
 
-/** @} */ /* End of group NVIC_Exported_Types */
-
 /*============================================================================*
  *                         Functions
  *============================================================================*/
-/**
- * @defgroup NVIC_Exported_Functions NVIC Exported Functions
- * @{
- * @ingroup  NVIC
- */
 
 /**
  * @brief   Initialize the NVIC peripheral according to the specified
@@ -90,8 +76,6 @@ typedef struct
  * @endcode
  */
 void NVIC_Init(NVIC_InitTypeDef *NVIC_InitStruct);
-
-/** @} */ /* End of group NVIC_Exported_Functions */
 
 /** @} */ /* End of group NVIC_DRIVER */
 

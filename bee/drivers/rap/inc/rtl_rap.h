@@ -146,12 +146,12 @@ typedef enum
 /* GPIO */
 #define RAP_EVENT_GPIOA(ch)                     (RAP_GPIOA_##ch##_EVENT)                /**< Event: GPIOA pin ch triggered. */
 #define RAP_EVENT_GPIOB(ch)                     (RAP_GPIOB_##ch##_EVENT)                /**< Event: GPIOB pin ch triggered. */
-#define RAP_ACTION_GPIOA_DRCLR(ch)              (RAP_GPIOA_##ch##_ACTION_DRCLR)         /**< Action: clear GPIOA pin ch output. */
-#define RAP_ACTION_GPIOB_DRCLR(ch)              (RAP_GPIOB_##ch##_ACTION_DRCLR)         /**< Action: clear GPIOB pin ch output. */
-#define RAP_ACTION_GPIOA_DRSET(ch)              (RAP_GPIOA_##ch##_ACTION_DRSET)         /**< Action: set GPIOA pin ch output. */
-#define RAP_ACTION_GPIOB_DRSET(ch)              (RAP_GPIOB_##ch##_ACTION_DRSET)         /**< Action: set GPIOB pin ch output. */
-#define RAP_ACTION_GPIOA_DRTOGGLE(ch)           (RAP_GPIOA_##ch##_ACTION_DRTOGGLE)      /**< Action: toggle GPIOA pin ch output. */
-#define RAP_ACTION_GPIOB_DRTOGGLE(ch)           (RAP_GPIOB_##ch##_ACTION_DRTOGGLE)      /**< Action: toggle GPIOB pin ch output. */
+#define RAP_ACTION_GPIOA_DRCLR(ch)              (RAP_GPIOA_##ch##_ACTION_DRCLR)         /**< Action: Clear GPIOA pin ch output. */
+#define RAP_ACTION_GPIOB_DRCLR(ch)              (RAP_GPIOB_##ch##_ACTION_DRCLR)         /**< Action: Clear GPIOB pin ch output. */
+#define RAP_ACTION_GPIOA_DRSET(ch)              (RAP_GPIOA_##ch##_ACTION_DRSET)         /**< Action: Set GPIOA pin ch output. */
+#define RAP_ACTION_GPIOB_DRSET(ch)              (RAP_GPIOB_##ch##_ACTION_DRSET)         /**< Action: Set GPIOB pin ch output. */
+#define RAP_ACTION_GPIOA_DRTOGGLE(ch)           (RAP_GPIOA_##ch##_ACTION_DRTOGGLE)      /**< Action: Toggle GPIOA pin ch output. */
+#define RAP_ACTION_GPIOB_DRTOGGLE(ch)           (RAP_GPIOB_##ch##_ACTION_DRTOGGLE)      /**< Action: Toggle GPIOB pin ch output. */
 
 #if (RAP_SUPPORT_IR == 1)
 /* IR */
@@ -165,7 +165,7 @@ typedef enum
 #define RAP_EVENT_I2C_ERROR(n)                  (RAP_I2C##n##_EVENT_ERROR)              /**< Event: I2C n error occurred. */
 #define RAP_EVENT_I2C_STARTED(n)                (RAP_I2C##n##_EVENT_STARTED)            /**< Event: I2C n start condition detected. */
 #define RAP_EVENT_I2C_STOPPED(n)                (RAP_I2C##n##_EVENT_STOPPED)            /**< Event: I2C n stop condition detected. */
-#define RAP_ACTION_I2C_START(n)                 (RAP_I2C##n##_ACTION_START)             /**< Action: start I2C n transfer. */
+#define RAP_ACTION_I2C_START(n)                 (RAP_I2C##n##_ACTION_START)             /**< Action: Start I2C n transfer. */
 
 #if (RAP_SUPPORT_I3C == 1)
 /* I3C */
@@ -195,7 +195,7 @@ typedef enum
 /* SPI */
 #define RAP_EVENT_SPI_START(n)                  (RAP_SPI##n##_EVENT_START)              /**< Event: SPI n transfer start. */
 #define RAP_EVENT_SPI_END(n)                    (RAP_SPI##n##_EVENT_END)                /**< Event: SPI n transfer end. */
-#define RAP_ACTION_SPI_START(n)                 (RAP_SPI##n##_ACTION_START)             /**< Action: start SPI n transfer. */
+#define RAP_ACTION_SPI_START(n)                 (RAP_SPI##n##_ACTION_START)             /**< Action: Start SPI n transfer. */
 
 #if (RAP_SUPPORT_RTC == 1)
 /* RTC */
@@ -218,7 +218,7 @@ typedef enum
 /* DMA */
 #define RAP_EVENT_DMA_TRANSFER(ch)              (RAP_DMA_EVENT_INT_TRANSFER##ch)        /**< Event: DMA channel ch transfer-complete interrupt. */
 #define RAP_EVENT_DMA_BLOCK(ch)                 (RAP_DMA_EVENT_INT_BLOCK##ch)           /**< Event: DMA channel ch block-complete interrupt. */
-#define RAP_ACTION_DMA_CHANNEL_EN(ch)           (RAP_DMA_ACTION_CHANNEL_EN##ch)         /**< Action: enable DMA channel ch. */
+#define RAP_ACTION_DMA_CHANNEL_EN(ch)           (RAP_DMA_ACTION_CHANNEL_EN##ch)         /**< Action: Enable DMA channel ch. */
 
 #if (RAP_SUPPORT_GRTC == 1)
 /* GRTC */

@@ -55,7 +55,7 @@ typedef struct
 /**
  * @defgroup SPI3W_DECLARATION SPI3W Declaration
  * @{
- * @ingroup  SPI3W_Exported_Constants
+ * @ingroup  SPI3W_DRIVER
  */
 
 #define SPI3W                   ((SPI3W_TypeDef *) SPI3W_BASE)   /**< SPI3W peripheral instance. */
@@ -345,7 +345,7 @@ typedef union
 /**
  * @defgroup SPI3W_DATA_OUT_PULL_STATUS SPI3W Data Out Pull Status
  * @{
- * @ingroup  SPI3W_Exported_Constants
+ * @ingroup  SPI3W_DRIVER
  */
 typedef enum
 {
@@ -363,7 +363,7 @@ typedef enum
 /**
  * @defgroup SPI3W_DATA_IN_PULL_STATUS SPI3W Data In Pull Status
  * @{
- * @ingroup  SPI3W_Exported_Constants
+ * @ingroup  SPI3W_DRIVER
  */
 typedef enum
 {

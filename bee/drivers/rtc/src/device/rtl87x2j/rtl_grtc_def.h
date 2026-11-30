@@ -79,19 +79,22 @@ typedef struct
 #define GRTC                ((GRTC_TypeDef *) GRTC_REG_BASE)
 
 /* Comparators reserved by system components. The HAL comparator allocator
- * (hal_grtc.c) never hands these out, so only COMP3/COMP4/COMP5/COMP7 are
+ * (hal_grtc.c) never hands these out, so only COMP4/COMP5/COMP7 are
  * available to applications.
  *   COMP0 -- Non-OS OS tick
  *   COMP1 -- 64-bit timestamp / low power system timer
  *   COMP2 -- FreeRTOS tick (also taken over by the power manager as OS timer)
+ *   COMP3 -- 2.4G PPT sync hardware timer (subsys/ppt/sync, driven via RTL API)
  *   COMP6 -- OSC / thermal meter periodic calibration (RAP self reload)
  */
 #define GRTC_COMP_OS_TICK_NONOS_RESERVED      (BIT0)
 #define GRTC_COMP_SYSTEM_TIMER_RESERVED       (BIT1)
 #define GRTC_COMP_OS_TICK_FREERTOS_RESERVED   (BIT2)
+#define GRTC_COMP_PPT_SYNC_RESERVED           (BIT3)
 #define GRTC_COMP_OSC_K_RESERVED              (BIT6)
 #define GRTC_COMP_RESERVED    (GRTC_COMP_OS_TICK_NONOS_RESERVED | GRTC_COMP_SYSTEM_TIMER_RESERVED | \
-                               GRTC_COMP_OS_TICK_FREERTOS_RESERVED | GRTC_COMP_OSC_K_RESERVED)
+                               GRTC_COMP_OS_TICK_FREERTOS_RESERVED | GRTC_COMP_PPT_SYNC_RESERVED | \
+                               GRTC_COMP_OSC_K_RESERVED)
 
 /** @} */ /* End of group GRTC_DECLARATION */
 

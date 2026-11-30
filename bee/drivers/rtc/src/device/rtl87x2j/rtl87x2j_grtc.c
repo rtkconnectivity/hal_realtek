@@ -41,6 +41,11 @@ uint32_t GRTC_PeriodMsToCnt(uint32_t period_ms)
     return (GRTC_CLK_SOURCE * period_ms / 1000);
 }
 
+uint32_t GRTC_PeriodUsToCnt(uint32_t period_us)
+{
+    return (uint32_t)(((uint64_t)GRTC_CLK_SOURCE * period_us) / 1000000ULL);
+}
+
 uint32_t GRTC_CntToPeriodMs(uint32_t cnt)
 {
     return (cnt * 1000 / GRTC_CLK_SOURCE);

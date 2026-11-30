@@ -70,7 +70,7 @@ typedef struct
  *============================================================================*/
 /** @defgroup CODEC_DECLARATION CODEC Declaration
   * @{
-  * @ingroup  CODEC_Exported_Constants
+  * @ingroup  CODEC_DRIVER
   */
 
 #define CODEC       ((CODEC_TypeDef     *)(SPI_CODEC_BASE +0x100) )

@@ -1081,7 +1081,7 @@ void UART_SetClock(UART_TypeDef *UARTx, uint16_t ClockSrc, uint16_t ClockDiv);
  *                      This parameter can be one of the following values:
  *                       - ENABLE: Enable UART clock auto mode which means the UART clock will be activated when
  *                         detected a start bit of the received data and goes idle when no more data is received
- *                         for the duration specified by @ref UART_AutoModeTime.
+ *                         for the duration specified by @ref UART_InitTypeDef::UART_AutoModeTime.
  *                       - DISABLE: Disable UART clock auto mode which means the UART clock will always be active.
  *
  * <b>Example usage</b>

@@ -13,20 +13,15 @@ extern "C" {
 
 #include "utils/rtl_utils.h"
 #if defined (CONFIG_SOC_SERIES_RTL87X2G)
-#include "SPI3W/src/device/rtl87x2g/rtl_spi3w_def.h"
+#include "spi3w/src/device/rtl87x2g/rtl_spi3w_def.h"
 #elif defined (CONFIG_SOC_SERIES_RTL87X2J)
-#include "SPI3W/src/device/rtl87x2j/rtl_spi3w_def.h"
+#include "spi3w/src/device/rtl87x2j/rtl_spi3w_def.h"
 #endif
 
 /**
  * @defgroup SPI3W_DRIVER DRIVER
  * @ingroup SPI3W
  * @brief Serial Peripheral Interface 3-Wire (SPI3W) driver.
- * @{
- */
-
-/**
- * @defgroup SPI3W_Exported_Constants SPI3W Exported Constants
  * @{
  */
 
@@ -57,6 +52,9 @@ typedef enum
  * @brief SPI3W output enable delay configuration.
  *        This field extends SPI3W_SDIO's turnaround time (output to input) for (SPI3W_DLY_CYCLE + 1) T.
  *        The T time is 1/(2*SPI3W_CLK_OUT).
+ *
+ * @deprecated Deprecated and planned for removal in a future release.
+ *             This setting is for debugging only. No replacement is available.
  */
 typedef enum
 {
@@ -64,7 +62,12 @@ typedef enum
     SPI3W_OE_DELAY_1T,     /**< Enable the turnaround time extension. */
 } SPI3WDelay_TypeDef;
 
-/** @brief Check if the input parameter is valid. @hideinitializer */
+/**
+ * @brief Check if the input parameter is valid. @hideinitializer
+ *
+ * @deprecated Deprecated and planned for removal in a future release.
+ *             No replacement is available.
+ */
 #define IS_SPI3W_OE_DELAY_CFG(CFG) ((CFG) == SPI3W_OE_DELAY_1T || (CFG) == SPI3W_OE_DELAY_NONE)
 /** @} */ /* End of group SPI3W_OE_DELAY_CONFIG */
 
@@ -76,6 +79,9 @@ typedef enum
 /**
  * @brief SPI3W end extend mode.
  *        This field extends SPI3W_CS for 1/(2*SPI3W_CLK_OUT) after a R/W operation.
+ *
+ * @deprecated Deprecated and planned for removal in a future release.
+ *             This setting is for debugging only. No replacement is available.
  */
 typedef enum
 {
@@ -83,7 +89,12 @@ typedef enum
     SPI3W_EXTEND_MODE,    /**< Extend mode. */
 } SPI3WExtMode_TypeDef;
 
-/** @brief Check if the input parameter is valid. @hideinitializer */
+/**
+ * @brief Check if the input parameter is valid. @hideinitializer
+ *
+ * @deprecated Deprecated and planned for removal in a future release.
+ *             No replacement is available.
+ */
 #define IS_SPI3W_END_EXTEND_MODE(MODE) ((MODE) == SPI3W_EXTEND_MODE || (MODE) == SPI3W_NORMAL_MODE)
 /** @} */ /* End of group SPI3W_END_EXTEND_MODE */
 
@@ -139,13 +150,6 @@ typedef enum
 
 #endif
 
-/** @} */ /* End of group SPI3W_Exported_Constants */
-
-/**
- * @defgroup SPI3W_Exported_Types SPI3W Exported Types
- * @{
- */
-
 /**
  * @brief SPI3W initialize parameters.
  */
@@ -164,22 +168,27 @@ typedef struct
                                                This parameter can be a value of 0x0 to 0x1f.
                                                Delay time = (SPI3W_ReadDelay+1)/(2*SPI3W_Speed). */
 
-    SPI3WDelay_TypeDef
-    SPI3W_OutputDelay; /**< This field extends SPI3W_SDIO's turnaround time (output to input) for (SPI3W_DLY_CYCLE + 1) T.
-                                               The T time is 1/(2*SPI3W_CLK_OUT).
-                                               This parameter can be a value of @ref SPI3W_OE_DELAY_CONFIG. */
+    /**
+     * This field extends SPI3W_SDIO's turnaround time (output to input) for (SPI3W_DLY_CYCLE + 1) T.
+     * The T time is 1/(2*SPI3W_CLK_OUT).
+     * This parameter can be a value of @ref SPI3W_OE_DELAY_CONFIG.
+     *
+     * @deprecated Deprecated and planned for removal in a future release.
+     *             This setting is for debugging only. Keep the default set by
+     *             SPI3W_StructInit(). No replacement is available.
+     */
+    SPI3WDelay_TypeDef SPI3W_OutputDelay;
 
-    SPI3WExtMode_TypeDef
-    SPI3W_ExtMode;   /**< This field extends SPI3W_CS for 1/(2*SPI3W_CLK_OUT) after a R/W operation.
-                                               This parameter can be a value of @ref SPI3W_END_EXTEND_MODE. */
+    /**
+     * This field extends SPI3W_CS for 1/(2*SPI3W_CLK_OUT) after a R/W operation.
+     * This parameter can be a value of @ref SPI3W_END_EXTEND_MODE.
+     *
+     * @deprecated Deprecated and planned for removal in a future release.
+     *             This setting is for debugging only. Keep the default set by
+     *             SPI3W_StructInit(). No replacement is available.
+     */
+    SPI3WExtMode_TypeDef SPI3W_ExtMode;
 } SPI3W_InitTypeDef;
-
-/** @} */ /* End of group SPI3W_Exported_Types */
-
-/**
- * @defgroup SPI3W_Exported_Functions SPI3W Exported Functions
- * @{
- */
 
 /**
  * @brief Deinitialize the SPI3W peripheral registers to their default reset values.
@@ -209,8 +218,6 @@ void SPI3W_DeInit(void);
  *     SPI3W_InitStruct.SPI3W_Speed = 2000000;
  *     SPI3W_InitStruct.SPI3W_Mode  = SPI3W_3WIRE_MODE;
  *     SPI3W_InitStruct.SPI3W_ReadDelay = 0x1f;
- *     SPI3W_InitStruct.SPI3W_OutputDelay = SPI3W_OE_DELAY_1T;
- *     SPI3W_InitStruct.SPI3W_ExtMode = SPI3W_EXTEND_MODE;
  *     SPI3W_Init(&SPI3W_InitStruct);
  * }
  * @endcode
@@ -227,7 +234,7 @@ void SPI3W_Init(SPI3W_InitTypeDef *SPI3W_InitStruct);
  *       | SPI3W_Speed                  | 1000000                              |
  *       | SPI3W_Mode                   | @ref SPI3W_2WIRE_MODE                |
  *       | SPI3W_ReadDelay              | 0                                    |
- *       | SPI3W_OutputDelay            | @ref SPI3W_OE_DELAY_1T               |
+ *       | SPI3W_OutputDelay            | @ref SPI3W_OE_DELAY_NONE             |
  *       | SPI3W_ExtMode                | @ref SPI3W_NORMAL_MODE               |
  *
  * @param[in] SPI3W_InitStruct  Pointer to a SPI3W_InitTypeDef structure which will be initialized.
@@ -608,8 +615,6 @@ void SPI3W_SetDataInPADPull(SPI3W_DataInPull_TypeDef InPull);
 void SPI3W_SetDataOutPADPull(SPI3W_DataOutPull_TypeDef OutPull);
 
 #endif
-
-/** @} */ /* End of group SPI3W_Exported_Functions */
 
 /** @} */ /* End of group SPI3W_DRIVER */
 

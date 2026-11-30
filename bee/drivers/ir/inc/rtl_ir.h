@@ -402,7 +402,7 @@ typedef struct
                                                     This parameter can be a value of @ref IR_RX_START_MODE. */
 
     uint32_t IR_RxFIFOThrLevel;                /**< Specifies RX FIFO interrupt threshold in RX mode.
-                                                    When RX FIFO depth > threshold value, trigger the IR_INT_RF_LEVEL interrupt.
+                                                    When RX FIFO depth >= threshold value, trigger the IR_INT_RF_LEVEL interrupt.
                                                     This parameter can be a value of 1 to 32. */
 
     IRRxFIFODiscard_TypeDef IR_RxFIFOFullCtrl; /**< Specifies data discard mode
@@ -489,7 +489,7 @@ void IR_Init(IR_InitTypeDef *IR_InitStruct);
  * @brief Fills each IR_InitStruct member with its default value.
  *
  * @note The default settings for the IR_InitStruct member are shown in the following table:
- *         | IR_InitStruct member  | Default value                            |
+ *         | IR_InitStruct Member  | Default Value                            |
  *         |:---------------------:|:----------------------------------------:|
  *         | IR_Clock              | @ref IR_CLOCK_40M                        |
  *         | IR_Freq               | 38000                                    |

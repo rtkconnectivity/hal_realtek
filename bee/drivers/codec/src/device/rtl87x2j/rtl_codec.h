@@ -26,11 +26,6 @@ extern "C" {
  */
 
 /**
- * @defgroup CODEC_Exported_Constants CODEC Exported Constants
- * @{
- */
-
-/**
  * @defgroup CODEC_I2S_DATA_WIDTH CODEC I2S Data Width
  * @{
  */
@@ -326,13 +321,6 @@ typedef enum
 #endif
 /** @} */ /* End of group CODEC_INTERRUPT_DEFINITION */
 
-/** @} */ /* End of group CODEC_Exported_Constants */
-
-/**
- * @defgroup CODEC_Exported_Types CODEC Exported Types
- * @{
- */
-
 /** @brief CODEC initialize parameters. */
 typedef struct
 {
@@ -397,13 +385,6 @@ typedef struct
                                              This value can be 0 to 0x7FFFF,
                                              whose physical meaning represents a range of -8 to 7.99. */
 } CODEC_EQInitTypeDef;
-
-/** @} */ /* End of group CODEC_Exported_Types */
-
-/**
- * @defgroup CODEC_Exported_Functions CODEC Exported Functions
- * @{
- */
 
 /**
  * @brief Deinitializes the CODEC peripheral registers to their default reset values (turn off CODEC clock).
@@ -705,8 +686,6 @@ void CODEC_ClearINTPendingBit(CODEC_TypeDef *CODECx, uint32_t CODEC_CLEAR_INT);
  * @endcode
  */
 void Codec_ClockAutoModeCmd(CODEC_TypeDef *CODECx, FunctionalState NewState);
-
-/** @} */ /* End of group CODEC_Exported_Functions */
 
 /** @} */ /* End of group CODEC_DRIVER */
 

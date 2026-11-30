@@ -296,7 +296,7 @@ typedef struct
  * @param[in] LPCx Specifies the LPC peripheral. Refer to @ref LPC_DECLARATION.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_DeInit(LPC0);
@@ -313,7 +313,7 @@ void LPC_DeInit(LPC_TypeDef *LPCx);
  *            the configuration information for the specified LPC peripheral.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_InitTypeDef LPC_InitStruct;
@@ -335,15 +335,12 @@ void LPC_Init(LPC_TypeDef *LPCx, LPC_InitTypeDef *LPC_InitStruct);
  *       |:----------------------------:|:------------------------------------:|
  *       | LPC_Channel                  | @ref LPC_CHANNEL_ADC0                |
  *       | LPC_Edge                     | @ref LPC_VIN_BELOW_VTH               |
- *       | LPC_DebouncEn                | DISABLE                              |
- *       | LPC_DebouncDiv               | @ref LPC_DEBOUNCE_DIV_1              |
- *       | LPC_DebouncCnt               | 0                                    |
  *       | LPC_Threshold                | LPC_480_mV                           |
  *
  * @param[in]  LPC_InitStruct Pointer to a LPC_InitTypeDef structure which will be initialized.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_InitTypeDef LPC_InitStruct;
@@ -365,7 +362,7 @@ void LPC_StructInit(LPC_InitTypeDef *LPC_InitStruct);
  *             This parameter can be: ENABLE or DISABLE.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_Cmd(LPC0, ENABLE);
@@ -377,7 +374,7 @@ void LPC_Cmd(LPC_TypeDef *LPCx, FunctionalState NewState);
 /**
  * @brief Configure LPC trigger edge.
  *
- * @param[in] LPCx Select the LPC peripheral. @ref LPC_Declaration
+ * @param[in] LPCx Select the LPC peripheral. Refer to @ref LPC_DECLARATION.
  * @param[in] LPC_Edge Specifies the LPC trigger edge.
  *            This parameter can be one of the following values:
  *            - LPC_VIN_BELOW_VTH: The input voltage is below the threshold voltage.
@@ -411,7 +408,7 @@ void LPC_SetTriggerEdge(LPC_TypeDef *LPCx, LPCEdge_TypeDef LPC_Edge);
  * @brief Enables or disables the specified LPC interrupts.
  *
  * @param[in]  LPCx Specifies the LPC peripheral. Refer to @ref LPC_DECLARATION.
- * @param[in]  LPC_INT Specifies the LPC interrupt. Refer to @ref LPC_INTERRUPT.
+ * @param[in]  LPC_INT Specifies the LPC interrupt. Refer to @ref LPC_INTERRUPTS.
  *             This parameter can be one of the following values:
  *             - LPC_INT_VOLTAGE_DETECT: Voltage detection interrupt.
  *             - LPC_INT_COUNTER_COMPARE: Counter compare interrupt.
@@ -419,7 +416,7 @@ void LPC_SetTriggerEdge(LPC_TypeDef *LPCx, LPCEdge_TypeDef LPC_Edge);
  *             This parameter can be: ENABLE or DISABLE.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_InitTypeDef LPC_InitStruct;
@@ -449,7 +446,7 @@ void LPC_INTConfig(LPC_TypeDef *LPCx, uint32_t LPC_INT, FunctionalState NewState
  *            This parameter can be: ENABLE or DISABLE.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_InitTypeDef LPC_InitStruct;
@@ -476,12 +473,12 @@ void LPC_WakeUpConfig(LPC_TypeDef *LPCx, FunctionalState NewState);
  * @brief Clear the specified LPC interrupt.
  *
  * @param[in]  LPCx Specifies the LPC peripheral. Refer to @ref LPC_DECLARATION.
- * @param[in]  LPC_INT Specifies the LPC interrupt to clear. Refer to @ref LPC_INTERRUPT.
+ * @param[in]  LPC_INT Specifies the LPC interrupt to clear. Refer to @ref LPC_INTERRUPTS.
  *             This parameter can be one of the following values:
  *             - LPC_INT_COUNTER_COMPARE: Counter compare interrupt.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_ClearINTStatus(LPC0, LPC_INT_COUNTER_COMPARE);
@@ -494,7 +491,7 @@ void LPC_ClearINTStatus(LPC_TypeDef *LPCx, uint32_t LPC_INT);
  * @brief Get the interrupt status of the specified LPC.
  *
  * @param[in]  LPCx Specifies the LPC peripheral. Refer to @ref LPC_DECLARATION.
- * @param[in]  LPC_INT Specifies the LPC interrupt to check. Refer to @ref LPC_INTERRUPT.
+ * @param[in]  LPC_INT Specifies the LPC interrupt to check. Refer to @ref LPC_INTERRUPTS.
  *             This parameter can be one of the following values:
  *             - LPC_INT_VOLTAGE_DETECT: Voltage detection interrupt.
  *             - LPC_INT_COUNTER_COMPARE: Counter compare interrupt.
@@ -504,7 +501,7 @@ void LPC_ClearINTStatus(LPC_TypeDef *LPCx, uint32_t LPC_INT);
  * @retval RESET  The interrupt flag is not set.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_GetINTStatus(LPC0, LPC_INT_VOLTAGE_DETECT);
@@ -523,7 +520,7 @@ ITStatus LPC_GetINTStatus(LPC_TypeDef *LPCx, uint32_t LPC_INT);
  * @retval RESET  The wakeup status is not set.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_GetWakeUpStatus(LPC0);
@@ -540,7 +537,7 @@ ITStatus LPC_GetWakeUpStatus(LPC_TypeDef *LPCx);
  *                 This parameter can be 0 to 0xfff.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_SetComparator(LPC0, 10);
@@ -557,7 +554,7 @@ void LPC_SetComparator(LPC_TypeDef *LPCx, uint32_t data);
  * @return The comparator counter value of the specified LPC.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     uint16_t current_comparator = LPC_GetComparator(LPC0);
@@ -574,7 +571,7 @@ uint16_t LPC_GetComparator(LPC_TypeDef *LPCx);
  * @return The current counter of the specified LPC.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     uint16_t current_counter = LPC_GetCounter(LPC0);
@@ -589,7 +586,7 @@ uint16_t LPC_GetCounter(LPC_TypeDef *LPCx);
  * @param[in] LPCx Specifies the LPC peripheral. Refer to @ref LPC_DECLARATION.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_CounterReset(LPC0);
@@ -608,7 +605,7 @@ void LPC_CounterReset(LPC_TypeDef *LPCx);
  *             - DISABLE: Stop LPCOMP counter.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_sample(void)
  * {
  *     LPC_CounterCmd(LPC0, ENABLE);
@@ -627,7 +624,7 @@ void LPC_CounterCmd(LPC_TypeDef *LPCx, FunctionalState NewState);
  *            This parameter can be: ENABLE or DISABLE.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_demo(void)
  * {
  *     LPC_RAPModeCmd(LPC0, ENABLE);
@@ -644,7 +641,7 @@ void LPC_RAPModeCmd(LPC_TypeDef *LPCx, FunctionalState NewState);
  *            This parameter can be a value of @ref LPC_ACTION.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_demo(void)
  * {
  *     LPC_ActionTrigger(LPC0, LPC_ACTION_START);
@@ -665,7 +662,7 @@ void LPC_ActionTrigger(LPC_TypeDef *LPCx, LPCAction_TypeDef LPC_Action);
  *            This parameter can be: ENABLE or DISABLE.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_demo(void)
  * {
  *     LPC_ShortcutCmd(LPC0, LPC_ACTION_STOP, LPC_EVENT_STATUS, ENABLE);
@@ -685,7 +682,7 @@ void LPC_ShortcutCmd(LPC_TypeDef *LPCx, uint32_t Action, uint32_t Event, Functio
  * @param[in] ENABLE Enable or disable the clock auto mode.
  *
  * <b>Example usage</b>
- *
+ * @code{.c}
  * void lpc_demo(void)
  * {
  *     LPC_ClockAutoModeCmd(LPC0, ENABLE);

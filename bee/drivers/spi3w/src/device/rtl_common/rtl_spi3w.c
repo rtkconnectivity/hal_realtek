@@ -63,7 +63,7 @@ void SPI3W_StructInit(SPI3W_InitTypeDef *SPI3W_InitStruct)
     SPI3W_InitStruct->SPI3W_Speed         = 1000000;
     SPI3W_InitStruct->SPI3W_Mode          = SPI3W_2WIRE_MODE;
     SPI3W_InitStruct->SPI3W_ReadDelay     = 0; /* Delay time = (SPI3W_ReadDelay+1)/(2*SPI3W_Speed) */
-    SPI3W_InitStruct->SPI3W_OutputDelay   = SPI3W_OE_DELAY_1T;
+    SPI3W_InitStruct->SPI3W_OutputDelay   = SPI3W_OE_DELAY_NONE;
     SPI3W_InitStruct->SPI3W_ExtMode       = SPI3W_NORMAL_MODE;
 }
 

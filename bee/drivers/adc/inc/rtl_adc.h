@@ -97,9 +97,9 @@ extern "C" {
  * @{
  */
 #define SCHEDULE_TABLE(Index)         (Index) /**< ADC schedule table index. */
-#define EXT_SINGLE_ENDED(Index)       ((uint16_t)((ADC_MODE_SINGLE_ENDED_VALUE << CHIP_ADC_MODE_OFFSET) | ADC_MODE_EXTERNAL_CH_NUM(Index))) /**< External single-ended mode. Index refers to @ref ADC_Channel_Index. */
+#define EXT_SINGLE_ENDED(Index)       ((uint16_t)((ADC_MODE_SINGLE_ENDED_VALUE << CHIP_ADC_MODE_OFFSET) | ADC_MODE_EXTERNAL_CH_NUM(Index))) /**< External single-ended mode. Index refers to @ref ADC_CHANNEL_INDEX. */
 #if ADC_SUPPORT_EXT_DIFFERENTIAL_MODE
-#define EXT_DIFFERENTIAL(Index)       ((uint16_t)((ADC_MODE_DIFFERENTIAL_VALUE << CHIP_ADC_MODE_OFFSET) | ADC_MODE_EXTERNAL_CH_NUM(Index))) /**< External differential mode. Index refers to @ref ADC_Channel_Index. */
+#define EXT_DIFFERENTIAL(Index)       ((uint16_t)((ADC_MODE_DIFFERENTIAL_VALUE << CHIP_ADC_MODE_OFFSET) | ADC_MODE_EXTERNAL_CH_NUM(Index))) /**< External differential mode. Index refers to @ref ADC_CHANNEL_INDEX. */
 #endif
 
 #define INTERNAL_VBAT_MODE            ((uint16_t)((ADC_MODE_INTERNAL_VALUE << CHIP_ADC_MODE_OFFSET) | ADC_MODE_INTERNAL_VBAT_CH_NUM)) /**< Internal VBAT mode. */
@@ -264,14 +264,14 @@ typedef enum
  * @{
  */
 #define ADC_INT_FIFO_RD_REQ           ((uint32_t)(1 << 0)) /**< ADC GDMA request interrupt. When FIFO data level reaches the GDMA threshold level (ADC_WaterLevel), this interrupt is triggered. */
-#define ADC_INT_FIFO_RD_ERR           ((uint32_t)(1 << 1)) /**< ADC FIFO read error interrupt. When read the empty FIFO, this interrupt is triggered. */
+#define ADC_INT_FIFO_RD_ERR           ((uint32_t)(1 << 1)) /**< ADC FIFO read error interrupt. When the empty FIFO is read, this interrupt is triggered. */
 #define ADC_INT_FIFO_THD              ((uint32_t)(1 << 2)) /**< ADC FIFO threshold interrupt. When FIFO data number is more than or equal to the threshold level (ADC_FifoThdLevel), this interrupt is triggered. */
-#define ADC_INT_ONE_SHOT_DONE         ((uint32_t)(1 << 4)) /**< ADC one shot mode done interrupt. When ADC conversion done, this interrupt is triggered. */
+#define ADC_INT_ONE_SHOT_DONE         ((uint32_t)(1 << 4)) /**< ADC one shot mode done interrupt. When ADC conversion is done, this interrupt is triggered. */
 #if (ADC_SUPPORT_INT_FIFO_FULL == 1)
-#define ADC_INT_FIFO_FULL             ((uint32_t)(1 << 3)) /**< ADC FIFO full interrupt. When FIFO full, this interrupt is triggered. */
-#define ADC_INT_FIFO_OVERFLOW         ((uint32_t)(1 << 5)) /**< ADC FIFO overflow interrupt. When FIFO overflow, this interrupt is triggered. */
+#define ADC_INT_FIFO_FULL             ((uint32_t)(1 << 3)) /**< ADC FIFO full interrupt. When the FIFO is full, this interrupt is triggered. */
+#define ADC_INT_FIFO_OVERFLOW         ((uint32_t)(1 << 5)) /**< ADC FIFO overflow interrupt. When the FIFO overflows, this interrupt is triggered. */
 #else
-#define ADC_INT_FIFO_OVERFLOW         ((uint32_t)(1 << 3)) /**< ADC FIFO overflow interrupt. When FIFO overflow, this interrupt is triggered. */
+#define ADC_INT_FIFO_OVERFLOW         ((uint32_t)(1 << 3)) /**< ADC FIFO overflow interrupt. When the FIFO overflows, this interrupt is triggered. */
 #endif
 
 /** @brief Check if the input parameter is valid. @hideinitializer */

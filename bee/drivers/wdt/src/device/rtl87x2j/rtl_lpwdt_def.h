@@ -55,7 +55,7 @@ typedef struct
  *============================================================================*/
 /** @defgroup LPWDT_DECLARATION LPWDT Declaration
   * @{
-  * @ingroup  LPWDT_DRIVER
+  * @ingroup  WDT_DRIVER
   */
 
 #define LPWDT_REG_BASE       (SYSON_BASE + AON_REG_WDT_REG0X)

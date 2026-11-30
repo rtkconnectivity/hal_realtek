@@ -401,6 +401,28 @@ void System_SetWakeUpPinPolarity(uint8_t Pin_Num, SystemWakeUpPolarity_TypeDef W
 }
 
 /**
+ * @brief Get the polarity of the wake-up system function of the specified pin.
+ * @param Pin_Num  Specifies the pin number to be queried. Refer to @ref Pin_Number.
+ * @return The wake-up polarity of the specified pin. Refer to @ref WAKEUP_POLARITY.
+ *         SYSTEM_WAKEUP_POLARITY_HIGH is returned for an invalid pin number.
+ */
+SystemWakeUpPolarity_TypeDef System_GetWakeUpPinPolarity(uint8_t Pin_Num)
+{
+    if (!IS_PIN_NUMBER(Pin_Num))
+    {
+        return SYSTEM_WAKEUP_POLARITY_HIGH;
+    }
+
+    uint32_t reg_addr_offset = PAD_REG_BASE + pad_addr_table.reg[Pin_Num];
+    uint32_t reg_high_offset = (reg_addr_offset & BIT1) ? 16 : 0;
+    reg_addr_offset &= ~BIT1;
+
+    uint32_t reg_value = PAD_REG_READ(reg_addr_offset) >> reg_high_offset;
+
+    return (reg_value & WAKEUP_POL) ? SYSTEM_WAKEUP_POLARITY_LOW : SYSTEM_WAKEUP_POLARITY_HIGH;
+}
+
+/**
  * @brief Clear the wake-up status of the specified pin.
  * @param Pin_Num  Specifies the pin number to be configured. Refer to @ref Pin_Number.
  */
