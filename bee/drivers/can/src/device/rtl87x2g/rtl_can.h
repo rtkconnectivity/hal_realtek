@@ -579,7 +579,6 @@ void CAN_Init(CAN_InitTypeDef *CAN_InitStruct);
  * \note   The default settings for the CAN_InitStruct member are shown in the following table:
  *         | CAN_InitStruct member              | Default value                |
  *         |:----------------------------------:|:----------------------------:|
- *         | CAN_TriSampleEn                    | DISABLE                      |
  *         | CAN_AutoReTxEn                     | ENABLE                       |
  *         | CAN_RxFifoEn                       | DISABLE                      |
  *         | CAN_RxDmaEn                        | DISABLE                      |
